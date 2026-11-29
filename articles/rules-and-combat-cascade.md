@@ -61,13 +61,13 @@ Test any exact matchup interactively in the [Combat Lab (Battle Calculator)](/to
 
 ## Watch the Rules & Strategy Videos
 
-- **[Formation-First Deployment & Quick Deploy](/learn/tutorials/#season-1)** (Ep. 02 - queued for publication)
+- **[Formation-First Deployment & Quick Deploy](https://youtu.be/XRIj0QKb4IE)** (Ep. 02)
 - **[Combat Cascade & Column Overkill Explained](https://youtu.be/cIgBZrdDVE0)** (Ep. 03)
 - **[Suit Boundaries in Combat](https://youtu.be/9gJ-stFf0O8)** (Ep. 04)
 - **[Passing and Reinforcing in Phalanx Duel](https://youtu.be/199z_P2031Q)** (Ep. 05)
 - **[Classic vs Cumulative Damage Modes](https://youtu.be/4x4c_e0p10I)** (Ep. 09)
-- **[Read a Column Before You Attack](/learn/tutorials/#season-6)** (Ep. 20 - queued for publication)
-- **[Pass a Turn and Read the Reply](/learn/tutorials/#season-6)** (Ep. 21 - queued for publication)
+- **[Read a Column Before You Attack](https://youtu.be/5itWMyjk4lQ)** (Ep. 20)
+- **[Pass a Turn and Read the Reply](https://youtu.be/Dw4vLSFKP8Q)** (Ep. 21)
 
 ## Canonical Sources & Attribution
 

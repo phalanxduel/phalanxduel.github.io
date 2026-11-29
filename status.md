@@ -16,7 +16,7 @@ description: "Current project phase, stability, and what to expect from Phalanx:
     <li>Full deterministic combat lifecycle (Deployment through EndTurn).</li>
     <li><strong>Beta:</strong> Glicko-2 ranked matchmaking and public lobby system. (<a href="{{ '/competitive/' | relative_url }}">See Competitive Play</a>)</li>
     <li>Resilient state rehydration and session re-entry.</li>
-    <li>High-fidelity in-game video tutorials and pedagogical briefings.</li>
+    <li>Video tutorials and in-game explanations of combat.</li>
     <li>Arithmetic damage proofs shown in previews, combat narration, event details, and post-match review.</li>
     <li>Independent combat reference verification across 2,355,388 declared finite checks.</li>
     <li>Official Golang terminal client and TypeScript SDK.</li>
@@ -32,7 +32,7 @@ description: "Current project phase, stability, and what to expect from Phalanx:
 <section class="card">
   <h2>Next Horizons</h2>
   <ul class="quick-list">
-    <li>Hardening of native mobile (SwiftUI) and Android operatives (In-Progress).</li>
+    <li>Hardening the native SwiftUI and Android clients (in progress).</li>
     <li>Expansion of automated tournament and bracket support.</li>
     <li>Advanced strategic AI heuristics for solo play.</li>
   </ul>

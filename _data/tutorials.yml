@@ -33,7 +33,7 @@ seasons:
         duration_label: "30s"
         summary: "Master formation-first deployment in Phalanx Duel: how hidden hands become a public 2x4 battlefield, why front-rank vs back-rank column placement matters, and when to use Quick Deploy."
         companion_url: "/learn/foundations/"
-        youtube_id: ""
+        youtube_id: "XRIj0QKb4IE"
         transcript:
           - "Quick Start opens a practice match with your hand along the bottom and both battlefields above it."
           - "Click a card. The highlighted spaces are legal deployment targets. Your opponent can see the formation as you build it, while unused cards stay in your hand."
@@ -235,7 +235,7 @@ seasons:
         duration_label: "17s"
         summary: "Open the delayed spectator view and find the live director and play-by-play."
         companion_url: "/competitive/"
-        youtube_id: ""
+        youtube_id: "nEsyokGauIE"
         transcript:
           - "Open the watch link to enter the spectator stream. The stream uses delayed frames, so it trails the players’ live boards."
           - "Spectators get the play-by-play and board state. They cannot select cards or make moves, and the players’ private hand identities are hidden."
@@ -247,7 +247,7 @@ seasons:
         duration_label: "25s"
         summary: "Overview of local LAN tournament play on play.lan.phalanxduel.com: create a private venue table, seat your opponent via invite code, and make an opening move with spectator-ready deterministic replay."
         companion_url: "/competitive/"
-        youtube_id: ""
+        youtube_id: "GaUJ6qw8wnk"
         transcript:
           - "In local LAN tournament mode, players connect to play dot lan dot phalanx duel dot com on the venue network. Open the table URL, create a private match, and share the invite code."
           - "Your opponent joins with the invite link or match code, while venue displays can follow live matches in spectator mode. Check both names and wait for the board before you start."
@@ -260,7 +260,7 @@ seasons:
         duration_label: "26s"
         summary: "Overview of local LAN tournament hosting on lan.phalanxduel.com: verify game server health, load the Admin Cockpit operator portal, and test player invite creation before opening venue tables."
         companion_url: "/build-with-phalanx/"
-        youtube_id: ""
+        youtube_id: "fYGls7oHPSM"
         transcript:
           - "Hosting a local LAN tournament on lan dot phalanx duel dot com starts with preflight. Probe the game server health endpoint to confirm an HTTP 200 and an ok status on the venue host."
           - "Open the Admin Cockpit at admin dot lan dot phalanx duel dot com and verify the operator sign-in loads. Tournament staff monitor active tables, match telemetry, and integrity from this portal."
@@ -273,7 +273,7 @@ seasons:
         duration_label: "26s"
         summary: "Join the browser match with the interactive Go client and deploy a card visible to the browser player."
         companion_url: "/build-with-phalanx/"
-        youtube_id: ""
+        youtube_id: "knyQk3zUKbE"
         transcript:
           - "Install the Go client with Homebrew or go install, then launch duel-cli. You can create a match, challenge Random, Heuristic, or MCTS bots, or jump straight into a table with dash name and dash join flags."
           - "Enter the invite code created by the browser player. The Go client speaks the exact same authoritative WebSocket protocol, rendering live turn state, suit glyphs, and both battlefields in your terminal."
@@ -291,7 +291,7 @@ seasons:
         duration_label: "25s"
         summary: "Inspect a defensive formation, preview a lane, then compare the forecast with the combat log."
         companion_url: "/learn/tactical-depth/"
-        youtube_id: ""
+        youtube_id: "5itWMyjk4lQ"
         transcript:
           - "Look at the two cards in each column as a pair. The front card attacks and defends first, and the back card is the second line of defense."
           - "Select an attacker so you can evaluate the lane straight across. Check the rank and suit of both defenders before you decide whether to resolve the attack."
@@ -304,7 +304,7 @@ seasons:
         duration_label: "20s"
         summary: "Find Pass, observe the opponent response, and take your next attack."
         companion_url: "/learn/analytical-mastery/"
-        youtube_id: ""
+        youtube_id: "Dw4vLSFKP8Q"
         transcript:
           - "Passing is a tactical option when you want to keep your current formation in place. Open the command drawer to see it."
           - "Press Pass to let the other player act. When play comes back to you, read the board again before choosing a lane."
@@ -317,7 +317,7 @@ seasons:
         duration_label: "34s"
         summary: "Follow a real hard-bot duel from deployment to the final result."
         companion_url: "/mastery/mastery/"
-        youtube_id: ""
+        youtube_id: "W8XVt3WCo9U"
         transcript:
           - "Start a hard MCTS training match. Watch the board and the engagement log to follow the same decisions you make in a normal duel."
           - "Place an opening card, then complete the formation. The front rank takes the first hit, so compare each lane on both sides."
@@ -336,7 +336,7 @@ seasons:
         duration_label: "34s"
         summary: "Explore the game theory behind Phalanx Duel: deterministic 2x4 column geometry, tempo commitment, and integer combat resolution with zero RNG."
         companion_url: "/about/philosophy/"
-        youtube_id: ""
+        youtube_id: "Xl2D-5NXX2w"
         transcript:
           - "Phalanx Duel is built on a single design thesis: zero combat randomness. Once cards hit the two-by-four phalanx, every point of damage is pure geometric consequence — no dice rolls, no critical-hit RNG, and no hidden modifiers."
           - "Each column is a two-rank commitment. Your front rank shields your back rank, and your back rank shields your life points. Deploying a card is both an offense and a promise about which lane you are willing to defend."
@@ -349,7 +349,7 @@ seasons:
         duration_label: "24s"
         summary: "Meet Spades: the Player-Boundary Weapon that doubles overflow damage the moment your attack reaches the opponent's life points."
         companion_url: "/mastery/mastery/"
-        youtube_id: ""
+        youtube_id: "HwG-Rc9etxo"
         transcript:
           - "Spades are the executioner's blade of Phalanx Duel. Unlike Clubs, Spades do not boost damage between cards — they wait for the final Card-to-Player boundary."
           - "Whenever an attacking Spade breaks through a column and carries damage directly into the opponent's life points, that remaining overflow is doubled. Hold your high Spades for open lanes or wounded columns to close out the match in one lethal strike."
@@ -361,7 +361,7 @@ seasons:
         duration_label: "24s"
         summary: "Meet Clubs: the Card-Boundary Weapon that doubles carryover after destroying the front rank to cleave straight through the back rank."
         companion_url: "/mastery/mastery/"
-        youtube_id: ""
+        youtube_id: "1QyU4BRa3Ps"
         transcript:
           - "Clubs are the battering ram of the phalanx. They trigger at the Card-to-Card boundary — right after your Club destroys the opponent's front-rank defender."
           - "The excess damage carrying into the back-rank card is doubled once per attack. Aim Clubs at thin front-rank shields to shatter an entire stacked column in a single turn."
@@ -373,7 +373,7 @@ seasons:
         duration_label: "24s"
         summary: "Meet Diamonds: the Card-Boundary Shield that absorbs carryover before an attacking Club can double it."
         companion_url: "/mastery/mastery/"
-        youtube_id: ""
+        youtube_id: "6cHN8lkjDqc"
         transcript:
           - "Diamonds are your column firewall. When a defending Diamond is destroyed in front of another card, its shield triggers at the Card-to-Card boundary."
           - "Because Phalanx Duel resolves Shield before Weapon, a Diamond subtracts its value from overflow before an attacking Club can double it. Place Diamonds on the front rank to protect high-value back-rank attackers."
@@ -385,7 +385,7 @@ seasons:
         duration_label: "24s"
         summary: "Meet Hearts: the Player-Boundary Shield that anchors your back rank and blunts Spade breakthroughs before they hit your life points."
         companion_url: "/mastery/mastery/"
-        youtube_id: ""
+        youtube_id: "R4IJDiA1brM"
         transcript:
           - "Hearts are your last line of defense. A Heart triggers at the Card-to-Player boundary — only when it is the final card destroyed right before damage reaches your life points."
           - "Hearts do not stack, and they fire before an attacking Spade doubles overflow. Anchor your back rank with a Heart to neutralize lethal Spade breakthroughs and buy yourself the tempo turn you need to counterattack."
@@ -402,7 +402,7 @@ seasons:
         duration_label: "22s"
         summary: "Play Phalanx Duel face-to-face with a standard 52-card deck and verify suit boundary math with the online Combat Lab."
         companion_url: "/tools/battle-calculator/"
-        youtube_id: ""
+        youtube_id: "UNhh_dtH1a4"
         transcript:
           - "You do not even need a screen to play Phalanx Duel. Grab a standard 52-card deck, deal twelve cards each, set twenty life points, and deploy four columns of two cards face to face."
           - "When you want to double-check a tricky suit boundary at the table, open the interactive Combat Lab at phalanxduel.com to verify the exact Shield, Weapon, and Clamp math in seconds."
@@ -414,7 +414,7 @@ seasons:
         duration_label: "34s"
         summary: "Tour Phalanx Duel's server-authoritative architecture: pure zero-I/O TypeScript engine, append-only ledger, hash chains, and interactive Groma C4 map."
         companion_url: "/library/architecture/"
-        youtube_id: ""
+        youtube_id: "TTDq5lL4bUI"
         transcript:
           - "Phalanx Duel is designed as a hands-on architecture laboratory. At the core sits a pure, zero-I/O TypeScript rules engine — the single source of truth shared by the authoritative Fastify server, browser client, bots, and replay verifier."
           - "Every match runs inside a server-authoritative actor backed by an append-only action ledger and SHA-256 per-turn state hashes. Clients never calculate combat outcomes; they render redacted projections of verified server state."
@@ -427,7 +427,7 @@ seasons:
         duration_label: "32s"
         summary: "See how Phalanx Duel enforces correctness with a 2.35M-case reference combat proof, Truth Gate QA, Playability Gate, and OpenTelemetry tracing."
         companion_url: "/learn/gameplay-assurance/"
-        youtube_id: ""
+        youtube_id: "Ul3SJ-EuTZk"
         transcript:
           - "In Phalanx Duel, correctness is measured rather than assumed. An implementation-independent combat reference proof checks over two point three million finite combat cases against a pinned digest, backed by mutation tests and property-based fuzzing."
           - "Every match action, reconnect, and database query emits native OpenTelemetry spans flowing through the collector to Jaeger for distributed traces and OpenObserve for longitudinal analytics."
@@ -440,7 +440,7 @@ seasons:
         duration_label: "32s"
         summary: "Learn how Phalanx Duel's adversarial MCTS bot searches turns and how external AI agents can play and analyze matches via the MCP server."
         companion_url: "/build-with-phalanx/"
-        youtube_id: ""
+        youtube_id: "T06BMXvHDUM"
         transcript:
           - "Phalanx Duel ships with a full ladder of AI opponents, culminating in an adversarial Monte Carlo Tree Search engine. It uses UCB1 selection that flips perspective on opponent turns, tactical rollouts, and board evaluation to beat our heuristic bot cleanly."
           - "Want to pit your own AI agent against the engine? The built-in Model Context Protocol server exposes match creation, legal action enumeration, action submission, position evaluation, and full post-match analysis as native MCP tools."
@@ -453,7 +453,7 @@ seasons:
         duration_label: "32s"
         summary: "Go from git clone to a running local Phalanx Duel stack with bin/phx-demo-ctl up, DB isolation guards, Playability Gate, and pnpm check."
         companion_url: "/contribute/"
-        youtube_id: ""
+        youtube_id: "Wfl8EJ-g1mc"
         transcript:
           - "Contributing to Phalanx Duel starts on your host machine with Node 24, pnpm, and Postgres. Clone the repository, run pnpm install and pnpm qa:setup, then launch the full local stack with bin/phx-demo-ctl up."
           - "The repository ships with strict guardrails: database environment isolation wrappers protect your development data, the Playability Gate verifies end-to-end matches before UI changes, and Architectural Decision Records document every major design choice."
@@ -466,7 +466,7 @@ seasons:
         duration_label: "24s"
         summary: "Learn about Phalanx Duel's AGPL-3.0 open-source philosophy, transparent infrastructure, and how to support the project via GitHub Sponsors, Patreon, or Buy Me a Coffee."
         companion_url: "/support/"
-        youtube_id: ""
+        youtube_id: "lyqVCbRoGe0"
         transcript:
           - "Phalanx Duel is free to play and open source under AGPL-3.0. Every commit across the engine, web client, Go CLI, and site is public history, built in the open as a transparent engineering laboratory."
           - "Hosting on Fly.io, Postgres on Neon, DNS, email, and tooling are funded out of pocket. If you enjoy playing or exploring the architecture, you can help keep the servers running via GitHub Sponsors, Patreon, or Buy Me a Coffee — always appreciated, never required."

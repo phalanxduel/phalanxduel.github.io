@@ -1,4 +1,4 @@
-# Phalanx: Duel Pages Site (v1.5.0)
+# Phalanx: Duel Pages Site (v1.6.0)
 
 This repository is the `gh-pages` worktree for the Phalanx: Duel website. It features a modern, modular architecture for simulation-driven tutorials and a centralized media asset registry.
 
@@ -7,7 +7,7 @@ This repository is the `gh-pages` worktree for the Phalanx: Duel website. It fea
 - **Tutorial Progression Engine**: Orchestrates the 0->1 player journey using `PedagogicalAdapter` and `ProgressionManager`.
 - **Canonical Asset Registry**: Centralized management of media in `_data/assets.yml`.
 - **Modular Combat Lab**: Decoupled simulation logic (`PhxBattle`) as an ES module for 100% testability.
-- **Ray-Traced Visuals**: High-fidelity `.webm` assets generated directly from the game engine.
+- **Recorded Visuals**: High-fidelity `.webm` assets generated directly from the game engine.
 
 ## Local Preview
 

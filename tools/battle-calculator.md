@@ -1,15 +1,15 @@
 ---
 title: Battle Simulator
-description: "The Phalanx Battle Simulator. High-fidelity combat analysis for the mastery-minded player."
+description: "Pick an attacker and two defenders and see exactly how the damage cascades in Phalanx Duel."
 battle_calculator: true
 ---
 
-# Combat Lab: The Cascade Simulator
+# Combat Lab
 
 <div class="simulator-panel">
-  <span class="simulator-title">// ANALYSIS ENGINE INITIALIZED</span>
-  <h2>The Geometry of Collision</h2>
-  <p>In Phalanx Duel, there are no coin flips. Predict the outcome of a single lane before you commit your cards.</p>
+  <span class="simulator-title">Cascade simulator</span>
+  <h2>Predict an Attack</h2>
+  <p>In Phalanx Duel, there are no coin flips. Pick the cards in one lane and see the result before you commit them in a match.</p>
   
   <div class="calculator-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 4rem; margin: 3rem 0;">
     
@@ -49,22 +49,22 @@ battle_calculator: true
         </div>
       </div>
 
-      <button id="simulate-battle" type="button" class="button-link" style="width: 100%;">Execute Simulation</button>
+      <button id="simulate-battle" type="button" class="button-link" style="width: 100%;">Run the Attack</button>
 
       <!-- Advanced Environment Settings (Minimized) -->
       <div class="advanced-settings" style="margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--grid-line);">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
           <h3 style="font-size: 0.6rem; color: var(--color-text-dim); text-transform: uppercase; margin: 0; letter-spacing: 0.1em;">Simulation Environment</h3>
-          <button type="button" id="rules-help-toggle" class="small-note" style="background: transparent; border: 1px solid var(--color-border-up); color: var(--color-offense); cursor: pointer; padding: 2px 6px;">[?] SYSTEM_INFO</button>
+          <button type="button" id="rules-help-toggle" class="small-note" style="background: transparent; border: 1px solid var(--color-border-up); color: var(--color-offense); cursor: pointer; padding: 2px 6px;">[?] Help</button>
         </div>
         
         <div id="rules-help-panel" style="display: none; background: var(--color-surface-up); border: 1px solid var(--color-offense); padding: 1rem; margin-bottom: 1.5rem; font-family: var(--font-mono); font-size: 0.7rem; line-height: 1.4;">
-          <p style="margin-top: 0;"><strong style="color: var(--color-offense);">Game v1.4.0 / Rules v3.0:</strong> Direct 0% RNG. Enforces Classic Ace/Face eligibility, corrected boundary scope, and strict Shield-before-Weapon resolution order.</p>
+          <p style="margin-top: 0;"><strong style="color: var(--color-offense);">Game v{{ site.data.meta.version }} / Rules v3.0:</strong> No randomness. Enforces Classic Ace/Face eligibility, corrected boundary scope, and strict Shield-before-Weapon resolution order.</p>
           <p style="margin-bottom: 0;"><strong style="color: var(--color-text-dim);">Legacy Prototype:</strong> The original carryover math. No special protection for Aces or Face cards. Used for historical regression testing.</p>
         </div>
 
         <select id="battle-mode" aria-label="Rules mode" style="width: 100%; background: transparent; color: var(--color-text-dim); border: 1px solid var(--color-border-up); font-family: var(--font-mono); font-size: 0.7rem; padding: 0.5rem;">
-          <option value="current_v3_0">Current v1.4.0 Rules</option>
+          <option value="current_v3_0">Current v{{ site.data.meta.version }} Rules</option>
           <option value="legacy_reference">Legacy Prototype</option>
         </select>
       </div>
@@ -74,6 +74,6 @@ battle_calculator: true
 
 <section style="padding: 4rem 0;">
   <div id="battle-result" class="simulator-panel" style="border-color: var(--color-offense);">
-    <p class="small-note" style="text-align: center; font-family: var(--font-mono);">WAITING FOR EXECUTION...</p>
+    <p class="small-note" style="text-align: center; font-family: var(--font-mono);">Pick an attacker and run the attack.</p>
   </div>
 </section>

@@ -31,8 +31,8 @@ canonical_url: https://www.just3ws.com/2026/11/26/phalanx-duel-series-part-4-eng
 - **[Find Your First Practice Bot](https://youtu.be/vQ7Mko4HIXw)** (Ep. 11)
 - **[Choose an MCTS Bot Difficulty](https://youtu.be/TSp0Y2MUwL8)** (Ep. 12)
 - **[Global Ladder: Elo, Glicko-2, Rating Deviation & Seasons](https://youtu.be/33vPLRXX8D4)** (Ep. 13)
-- **[Cross-Platform Play: Browser Duel from the Go CLI](/learn/tutorials/#season-5)** (Ep. 19 - queued for publication)
-- **[Tournament Host Preflight](/learn/tutorials/#season-5)** (Ep. 18 - queued for publication)
+- **[Cross-Platform Play: Browser Duel from the Go CLI](https://youtu.be/knyQk3zUKbE)** (Ep. 19)
+- **[Tournament Host Preflight](https://youtu.be/fYGls7oHPSM)** (Ep. 18)
 
 ## Canonical Sources & Attribution
 

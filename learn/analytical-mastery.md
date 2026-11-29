@@ -5,7 +5,7 @@ description: "Master the metrics of the cascade: efficiency, probability, and ri
 
 # Analytical Mastery
 
-The master player does not just predict the outcome; they optimize it. Mastery in Phalanx Duel is about managing resource efficiency and quantifying risk before the first card is played.
+Strong players don't just predict an outcome; they plan for it. This page covers how to measure efficiency and risk before you commit a card.
 
 ## 1. Damage Efficiency: The LP/Atk Ratio
 Every attack represents a resource expenditure. Mastery requires you to track your **Damage Efficiency**—the ratio of LP damage dealt to the attack value committed. 
@@ -15,13 +15,13 @@ Every attack represents a resource expenditure. Mastery requires you to track yo
 {% include render-asset.html id="tut-mastery-briefing" show_caption=true %}
 
 ## 2. Stability Analysis: Ace Protection
-Understanding when your core defensive structures are "stable" is key. The `Engine Trace` and `Tactical Briefing` provide real-time status on **Ace Protection**. Mastery is knowing when your defensive formation is immune to destruction, allowing for more aggressive board positioning.
+Knowing when your defensive structure is stable is key. The Combat Lab shows the current status of **Ace Protection**, so you can see when your formation is safe from destruction and play more aggressively.
 
 ## 3. The Path to Optimization
-The simulation environment is not just for viewing outcomes; it is a laboratory for tactical refinement. By iterating in the Combat Lab, you can identify patterns that minimize your exposure while maximizing your offensive pressure.
+The Combat Lab is also a place to experiment. Try the same attack with different cards and you will start to see which patterns limit your exposure and which keep up the pressure.
 
 ---
 
 ### [Refine Simulations in Combat Lab]({{ '/tools/battle-calculator/' | relative_url }})
 
-*Switch to Mastery mode in the simulator to unlock the **Tactical Briefing** dashboard. Analyze your Damage Efficiency for various card combinations and optimize your tactical stance.*
+*Try different card combinations in the simulator and compare their Damage Efficiency.*

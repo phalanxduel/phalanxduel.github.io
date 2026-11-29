@@ -1,18 +1,18 @@
 ---
 title: Quick Players Guide
-description: Essential briefing for Phalanx Duel operatives. Setup, turn flow, and suit timing.
+description: "The quick-start guide to Phalanx Duel: setup, turn flow, suit timing, special cards, and how matches end."
 permalink: /guide/
 ---
 
 # Quick Players Guide (v{{ site.data.meta.version }})
 
-<p class="small-note">This is the authoritative quick-start guide for Phalanx Duel. For deep tactical analysis, see the <a href="{{ '/learn/rules/' | relative_url }}">Full Tactical Briefing</a>.</p>
+<p class="small-note">This is the authoritative quick-start guide for Phalanx Duel. For more detail, see the <a href="{{ '/learn/rules/' | relative_url }}">Rules Summary</a>.</p>
 
 <section class="two-col">
   <article class="card">
     <h2>1. Classic Setup</h2>
     <ul class="quick-list">
-      <li><strong>Players:</strong> 2 operatives.</li>
+      <li><strong>Players:</strong> 2.</li>
       <li><strong>Battlefield:</strong> 4 columns x 2 ranks (Front/Back).</li>
       <li><strong>Initial Hand:</strong> 12 cards each.</li>
       <li><strong>Deployment:</strong> Deploy alternately until all 8 slots are filled. 4 cards remain in hand.</li>
@@ -35,22 +35,22 @@ permalink: /guide/
 </section>
 
 <section class="card">
-  <h2>3. The Cascade (Attack Logic)</h2>
-  <p>Damage flows front-to-back in a deterministic sequence. Every column is a independent lane of combat.</p>
+  <h2>3. The Cascade</h2>
+  <p>Damage flows front-to-back in a deterministic sequence. Every column is an independent lane of combat.</p>
   <ul class="quick-list">
     <li><strong>Source:</strong> Your Front Rank card in the chosen column.</li>
     <li><strong>Target:</strong> The opponent's column (Front Defender -> Back Defender -> Player).</li>
     <li><strong>Carryover:</strong> Excess damage after destroying a card continues to the next target.</li>
-    <li><strong>Deterministic:</strong> Identical inputs ALWAYS produce identical outcomes. 0% RNG.</li>
+    <li><strong>No randomness:</strong> Identical inputs always produce identical outcomes.</li>
   </ul>
 </section>
 
 <section class="card">
-  <h2>4. Suit Timing & Mechanics</h2>
+  <h2>4. Suit Timing</h2>
   <div class="table-wrap">
     <table>
       <thead>
-        <tr><th>Suit</th><th>Timing</th><th>Tactical Effect</th></tr>
+        <tr><th>Suit</th><th>Timing</th><th>Effect</th></tr>
       </thead>
       <tbody>
         <tr><td><strong>♦ Diamond</strong></td><td>Card -> Card</td><td>Reduces carryover damage hitting your Back Rank.</td></tr>
@@ -65,7 +65,7 @@ permalink: /guide/
 
 <section class="two-col">
   <article class="card">
-    <h2>5. Special Operatives</h2>
+    <h2>5. Aces and Face Cards</h2>
     <ul class="quick-list">
       <li><strong>Ace:</strong> Front-rank Ace is only destroyable by another Ace. If it survives, it absorbs 1 damage and <strong>allows the rest to overflow</strong>.</li>
       <li><strong>Face Cards:</strong> Can only be destroyed by Face Cards of equal or higher rank (J < Q < K). If it survives, it <strong>halts all carryover damage</strong>.</li>
@@ -76,7 +76,7 @@ permalink: /guide/
   <article class="card">
     <h2>6. Victory Conditions</h2>
     <ul class="quick-list">
-      <li><strong>Annihilation:</strong> Reduce the opponent's LP to 0.</li>
+      <li><strong>Life Points:</strong> Reduce the opponent's LP to 0.</li>
       <li><strong>Forfeit:</strong> Opponent passes more than 3 times consecutively or 5 times total.</li>
       <li><strong>Deck Out:</strong> An empty deck is NOT a loss, but limits reinforcement and draw options.</li>
     </ul>
@@ -84,6 +84,6 @@ permalink: /guide/
 </section>
 
 <div class="cta-row" style="margin-top: 4rem;">
-  <a class="button-link primary" href="{{ '/play/' | relative_url }}">Launch Online Match</a>
+  <a class="button-link primary" href="{{ '/play/' | relative_url }}">Play Now</a>
   <a class="button-link" href="{{ '/tools/battle-calculator/' | relative_url }}">Open Combat Lab</a>
 </div>

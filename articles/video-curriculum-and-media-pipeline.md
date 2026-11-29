@@ -3,9 +3,9 @@ layout: default
 article: true
 author: Mike Hall
 date_published: "2026-11-26"
-date_modified: "2026-11-26"
+date_modified: "2026-11-28"
 title: "Part 5: Automated Video Curriculum & Media Pipeline"
-description: "How Phalanx Duel generates, verifies, and publishes a 33-episode dark-mode video curriculum using Playwright gameplay capture, rule-telemetry assertions, and media-pipeline YouTube syndication."
+description: "How Phalanx Duel captures and verifies a 33-episode dark-mode video curriculum, reviews each lesson on screen, and moves approved packages through media-pipeline to publication."
 permalink: /articles/video-curriculum-and-media-pipeline/
 canonical_url: https://www.just3ws.com/2026/11/26/phalanx-duel-series-part-5-automated-video-curriculum-and-media-pipeline.html
 ---
@@ -21,15 +21,23 @@ canonical_url: https://www.just3ws.com/2026/11/26/phalanx-duel-series-part-5-aut
 Instead of hand-editing brittle screencasts that fall out of date on the next UI change, every Phalanx Duel tutorial episode is **scripted against the real running server and client**:
 
 1. **Deterministic Playwright Capture (`scripts/tutorials/record-episode.ts`):** Launches real matches, drives real clicks and formations, and records both `9:16` Shorts and `16:9` Deep Dives in verified dark mode.
-2. **Telemetry Confidence Verification:** Episodes assert `requiredRuleIds` against the live engine transaction log so a video claiming to show a Clubs overflow or Hearts shield actually triggered that rule on screen.
-3. **Media Pipeline Staging & Syndication:** `stage-episode.ts --sync-site` packages MP4s, WebVTT subtitles, thumbnails, and metadata into `media-pipeline`, publishes to [`@just3ws-mike`](https://www.youtube.com/@just3ws-mike) (playlist [`PLHenvAZhJjHo`](https://www.youtube.com/playlist?list=PLHenvAZhJjHo)), and hydrates `_data/tutorials.yml` on `phalanxduel.com` plus `_data/video_assets.yml` on `just3ws.com`.
+2. **Telemetry and Visual Verification:** Episodes assert `requiredRuleIds` against the live engine transaction log. That proves the rule executed during capture; reviewers still check that the correct cards, lane, and outcome are visible while the narration explains them, at the intended viewing size.
+3. **Media Pipeline Intake & Publication:** `stage-episode.ts --stage` packages MP4s, WebVTT subtitles, thumbnails, transcripts, and metadata in the pipeline's `staged/` operator hold. Staging does not publish. For a complete rendered series, `--stage-all --sync-site` also regenerates the Phalanx tutorial catalog while preserving its known YouTube IDs; it does not upload videos or update the separate just3ws archive. After package review, the operator moves approved media into the series' `pending/` intake. The pipeline verifies and processes it before publication through its guarded, quota-aware queue.
+4. **Published Catalog Sync:** After publication, verify the YouTube ID and transcript in `_data/tutorials.yml` on `phalanxduel.com` and the video receipt in `_data/video_assets.yml` on `just3ws.com`. Keep those records aligned with the live playlist.
 
 ## Featured Published Episodes (Accounts, Cosmetics, Profiles & Tournaments)
 
 - **[Sign Up, Gamertags & Account Management](https://youtu.be/Sao2I-__G10)** (Ep. 06)
 - **[Unlock and Equip the Dual Loop Card Back](https://youtu.be/yi4hy9ooSPU)** (Ep. 07)
 - **[Find Your Match History and Achievements](https://youtu.be/SsEbO-zg9bw)** (Ep. 14)
-- **[Rehearse a Tournament Table](/learn/tutorials/#season-5)** (Ep. 17 - queued for publication)
+- **[Rehearse a Tournament Table](https://youtu.be/GaUJ6qw8wnk)** (Ep. 17)
+
+## Featured Published Episodes (Suit Boundaries)
+
+- **[Spades: Double Damage That Reaches Life Points](https://youtu.be/HwG-Rc9etxo)** (Ep. 24)
+- **[Clubs: Double Overflow Between Cards](https://youtu.be/1QyU4BRa3Ps)** (Ep. 25)
+- **[Diamonds: Shield the Card Behind You](https://youtu.be/6cHN8lkjDqc)** (Ep. 26)
+- **[Hearts: Protect Your Life Points](https://youtu.be/R4IJDiA1brM)** (Ep. 27)
 
 Watch all 8 seasons (33 episodes) with full transcripts on the **[Video Tutorials Hub](/learn/tutorials/)**.
 

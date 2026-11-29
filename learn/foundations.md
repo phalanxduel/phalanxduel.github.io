@@ -1,11 +1,11 @@
 ---
 title: Foundations of Phalanx Duel
-description: "Master the 0-1 mechanics of Phalanx Duel: Deployment, Cascade, and Reinforcement."
+description: "The basics of Phalanx Duel: deployment, the damage cascade, and suit shields."
 ---
 
-# Foundations: The 0-1 Mechanics
+# Foundations
 
-To understand Phalanx Duel, you must first master the interaction between your cards and the board. Phalanx Duel is a game of geometric consequence.
+Phalanx Duel comes down to how your cards interact with the board and with each other. The rules are simple, and the consequences are exact.
 
 ## 1. Deployment: The Front and Back Rows
 Your column consists of two ranks.
@@ -13,16 +13,16 @@ Your column consists of two ranks.
 - **Back Rank:** Provides reinforcement and defensive support.
 
 ## 2. The Cascade: Mechanics of Damage
-When an attacker engages, the damage doesn't just subtract health—it **cascades**. 
+When an attacker hits a column, the damage doesn't just subtract health—it **cascades**. 
 - **Carryover:** If a Front Rank defender is destroyed, the remaining damage flows to the Back Rank defender.
-- **Breach:** If all defenders are destroyed, damage flows to your Core Life Points (LP).
+- **Breach:** If all defenders are destroyed, damage flows to your Life Points (LP).
 
 ## 3. The Suit Shields
 - **Diamonds (♦):** Absorb carryover damage.
-- **Hearts (♥):** Prevent damage to your Core LP.
+- **Hearts (♥):** Reduce damage that reaches your Life Points.
 
 ---
 
-### [Launch Combat Lab]({{ '/tools/battle-calculator/' | relative_url }})
+### [Open the Combat Lab]({{ '/tools/battle-calculator/' | relative_url }})
 
 *Use the Combat Lab to simulate these interactions. Start with simple card combinations to observe how your suits mitigate damage.*

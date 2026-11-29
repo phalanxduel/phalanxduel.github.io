@@ -18,7 +18,7 @@ layout: null
 - [Face-to-Face Tabletop Quickstart & Print Kit]({{ '/learn/foundations/' | absolute_url }})
 
 ## Formal Verification & Architecture
-- [Formal Mathematical Specification & Z3 SMT-LIB2 Proofs (8/8 Q.E.D.)]({{ '/learn/formal-spec/' | absolute_url }})
+- [Formal Mathematical Specification & Z3 SMT-LIB2 Proofs (8/8 Q.E.D.)]({{ '/learn/formal-specification/' | absolute_url }})
 - [Scientific Gameplay Assurance (2.35M-Case Exhaustive Combat Proof)]({{ '/learn/gameplay-assurance/' | absolute_url }})
 - [Interactive C4 Architecture Map (Groma)]({{ '/library/architecture/' | absolute_url }})
 - [Architecture & Visual Library]({{ '/library/' | absolute_url }})

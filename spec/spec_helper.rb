@@ -1,6 +1,5 @@
 require "rspec"
 require "nokogiri"
-require "pathname"
 
 ROOT_DIR = Pathname.new(File.expand_path("..", __dir__))
 SITE_DIR = ROOT_DIR.join("_site")

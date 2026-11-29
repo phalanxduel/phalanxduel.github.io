@@ -69,7 +69,7 @@ The zero-dependency checker `./bin/check-diagram-freshness` in the wiki reposito
 
 - **[Read the HUD and Inspect Combat Math](https://youtu.be/Yg8hvQxMFYU)** (Ep. 08) - How engine combat math projects cleanly to the UI.
 - **[How to Rewatch Matches, Scrub Turns & Share Replay Links](https://youtu.be/FtxsBV0n9FA)** (Ep. 15) - Proving every turn state hash against the append-only ledger.
-- **[Watch a Duel from Spectator Mode](/learn/tutorials/#season-5)** (Ep. 16 - queued for publication) - Server-side viewer projection enforcing Fog of War.
+- **[Watch a Duel from Spectator Mode](https://youtu.be/nEsyokGauIE)** (Ep. 16) - Server-side viewer projection enforcing Fog of War.
 
 ## Canonical Sources & Attribution
 
