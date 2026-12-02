@@ -38,6 +38,7 @@ Phalanx: Duel is built on a foundation of open standards and community-driven de
     <li><a href="https://www.patreon.com/c/just3ws" target="_blank" rel="noopener noreferrer">Join Studio Notes &amp; Hallway Track on Patreon</a></li>
     <li><a href="https://github.com/sponsors/just3ws" target="_blank" rel="noopener noreferrer">Sponsor Mike on GitHub</a></li>
     <li><a href="https://buymeacoffee.com/just3ws" target="_blank" rel="noopener noreferrer">Buy Mike a coffee</a></li>
+    <li><a href="https://fly.io/r/5x3bbrza" target="_blank" rel="noopener noreferrer">Try Fly.io via referral link</a> (helps defray Phalanx Duel hosting costs)</li>
     <li><a href="https://www.just3ws.com/support/" target="_blank" rel="noopener noreferrer">Explore all projects &amp; support options on just3ws.com</a></li>
     <li><a href="https://www.youtube.com/playlist?list=PLHenvAZhJjHo" target="_blank" rel="noopener noreferrer">Watch the Phalanx Duel YouTube playlist on @just3ws-mike</a></li>
   </ul>

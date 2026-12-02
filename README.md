@@ -116,6 +116,7 @@ Phalanx: Duel is maintained by [Mike Hall](https://www.just3ws.com/), a Principa
 - [Patreon & Hallway Track Chat](https://www.patreon.com/c/just3ws)
 - [GitHub Sponsors](https://github.com/sponsors/just3ws)
 - [Buy Me a Coffee](https://buymeacoffee.com/just3ws)
+- [Fly.io Hosting Referral](https://fly.io/r/5x3bbrza)
 
 ## Generated Assets Policy
 
