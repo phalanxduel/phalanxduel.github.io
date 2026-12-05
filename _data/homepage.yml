@@ -126,13 +126,14 @@ variants:
           - "4x2 formation grid"
         ctas:
           - label: "Play Now"
-            href: "#play-the-duel"
+            href: "https://play.phalanxduel.com/"
             style: "primary"
-          - label: "Learn in 5 Minutes"
-            href: "/learn/getting-started/"
+            external: true
+          - label: "Register & Claim Card Backs"
+            href: "/articles/v1-6-1-release/"
             style: "secondary"
         asset_id: "mkt-hero-breach"
-        friction_line: "No account needed. Just pick a card."
+        friction_line: "Play instantly as a guest, or register for free to track your ladder ELO and claim the Khn & Klek card backs."
         preview_panel:
           label: "The basics"
           heading: "Four suits, two jobs"
@@ -155,16 +156,16 @@ variants:
         heading: "Pick How You Want to Play"
         body: "Phalanx Duel works in a browser, on a table, and in code."
         cards:
+          - heading: "Register & Climb the Ladders"
+            body: "Create a free account on play.phalanxduel.com to build persistent match history across PvP and 3 bot tiers (including MCTS), and claim the free Khn & Klek card backs in Settings."
+            cta:
+              label: "v1.6.1 Release & Claim Guide"
+              href: "/articles/v1-6-1-release/"
           - heading: "Play in Your Browser"
-            body: "Free, with no signup. Start a practice match against a bot in seconds, or send a friend a link."
+            body: "Free, with no signup required for practice. Start a match against a bot in seconds, or send a friend a link."
             cta:
-              label: "Start a Match"
-              href: "/play/"
-          - heading: "Play With a Deck of Cards"
-            body: "All you need is a standard 52-card deck. Print the two-page quickstart and suit cards and play face to face."
-            cta:
-              label: "See the Tabletop Rules"
-              href: "/learn/rules/"
+              label: "Play at play.phalanxduel.com"
+              href: "https://play.phalanxduel.com/"
           - heading: "Build or Test an AI Agent"
             body: "A Go CLI, REST and WebSocket SDKs, and an MCP server let you write your own client or test an AI agent against the engine."
             cta:
