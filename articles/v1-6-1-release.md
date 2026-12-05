@@ -10,7 +10,7 @@ canonical_url: "https://phalanxduel.com/articles/v1-6-1-release/"
 
 <article class="card">
   <h1>Phalanx Duel v1.6.1: MCTS Ladders, Formal Proofs, Microtonal Audio &amp; Khn / Klek Card Backs</h1>
-  <p><strong>Play now at <a href="https://play.phalanxduel.com">play.phalanxduel.com</a></strong> &middot; Also published on <a href="https://www.just3ws.com/2026/12/05/phalanx-duel-v1-6-1-khn-klek-microtonal-ladders.html">just3ws.com</a></p>
+  <p><strong>Play now at <a href="https://play.phalanxduel.com">play.phalanxduel.com</a></strong> &middot; Also published on <a href="https://www.just3ws.com/2026/12/05/phalanx-duel-v1-6-1-khn-klek-microtonal-ladders.html">just3ws.com</a> &middot; <a href="https://youtu.be/3_zq9QjqHKU">Watch v1.6.1 Walkthrough</a></p>
 
   <h2>What's New in v1.6.0 &amp; v1.6.1</h2>
   <ul>
