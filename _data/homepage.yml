@@ -226,7 +226,7 @@ variants:
             body: "Prefer a command line? The official Go client, duel-cli, plays the same matches as the browser and can rejoin a game after a dropped connection."
             cta:
               label: "Get the Go Client"
-              href: "https://github.com/phalanxduel/phalanxduel/tree/main/sdk/go"
+              href: "https://github.com/phalanxduel/phalanxduel/wiki/Go-SDK-and-CLI"
           - heading: "Competitive Ladder (Beta)"
             body: "Climb a global Glicko-2 ladder with separate rankings for human opponents and each bot tier. Web, terminal, and API clients all play the same matches. A native SwiftUI client is in progress."
             cta:

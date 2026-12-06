@@ -39,7 +39,7 @@ description: "What Phalanx: Duel is, who it is for, and how the game is being de
 <section class="card">
   <h2>Built by Mike Hall</h2>
   <p>Mike Hall is available for hire for Principal and Staff engineering work spanning legacy modernization, distributed systems, platform resilience, OpenTelemetry, and AI/MCP tooling.</p>
-  <p><a href="https://www.just3ws.com/resumes/mike-hall-principal-software-engineer/" target="_blank" rel="noopener noreferrer">View the Principal resume</a> · <a href="https://www.just3ws.com/contact/" target="_blank" rel="noopener noreferrer">Start a conversation</a></p>
+  <p><a href="https://www.just3ws.com/resumes/mike-hall-staff-systems-architect/" target="_blank" rel="noopener noreferrer">View the Staff Systems Architect resume</a> · <a href="https://www.just3ws.com/contact/" target="_blank" rel="noopener noreferrer">Start a conversation</a></p>
 </section>
 
 <section class="card">

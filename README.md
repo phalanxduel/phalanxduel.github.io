@@ -109,7 +109,7 @@ Pinned once in `.tool-versions` for local mise use and GitHub Actions:
 
 Phalanx: Duel is maintained by [Mike Hall](https://www.just3ws.com/), a Principal Software Engineer and Systems Architect available for hire for legacy modernization, distributed systems architecture, platform resilience, OpenTelemetry, and AI/MCP engineering.
 
-- [Principal resume](https://www.just3ws.com/resumes/mike-hall-principal-software-engineer/)
+- [Staff Systems Architect resume](https://www.just3ws.com/resumes/mike-hall-staff-systems-architect/)
 - [Advisory engagements](https://www.just3ws.com/engagements/)
 - [Contact Mike](https://www.just3ws.com/contact/)
 - [YouTube Channel (`@just3ws-mike`)](https://www.youtube.com/@just3ws-mike) & [Phalanx Duel Playlist](https://www.youtube.com/playlist?list=PLHenvAZhJjHo)

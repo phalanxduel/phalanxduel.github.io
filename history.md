@@ -22,7 +22,7 @@ description: "How Phalanx: Duel evolved from notebook sketches to modern digital
   <h2>From Game Idea to Living System</h2>
   <p>The history is also a history of changing the medium. The Camp Tesomas notebook established the physical language: formations, four suit roles, and damage that could travel through a line. Friendly tabletop matches made those rules playable. The Ruby implementation turned the notebook into an executable experiment, where combat behavior could be tested and revised.</p>
   <p>The current TypeScript system carries that same idea into a server-authoritative virtual tabletop. A web client, bot opponents, Go terminal client, persistent action ledger, replay checks, and OpenTelemetry diagnostics all consume the same deterministic state transitions. The result is not merely a digital adaptation: it is a continuously testable record of the original tabletop design.</p>
-  <p>For the artifact trail behind this narrative, see the <a href="https://github.com/phalanxduel/wiki/blob/master/Project-Timeline-and-Continuity.md">cross-repository project timeline</a>.</p>
+  <p>For the artifact trail behind this narrative, see the <a href="https://github.com/phalanxduel/phalanxduel/wiki/Architecture-Decision-Log">Architecture Decision Log</a>.</p>
 </section>
 
 <section class="hero">
