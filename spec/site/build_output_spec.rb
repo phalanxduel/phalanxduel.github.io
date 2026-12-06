@@ -18,7 +18,7 @@ RSpec.describe "Built site output" do
     expect(doc.at_css("h1")&.text).to include("A Card Duel With Zero Luck.")
     expect(doc.text).to include("Phalanx Duel is a free two-player game")
     expect(doc.text).to include("Four suits, two jobs")
-    expect(doc.text).to include("Learn in 5 Minutes")
+    expect(doc.text).to include("First Match Walkthrough")
     expect(doc.text).to include("Combat Lab")
   end
 
