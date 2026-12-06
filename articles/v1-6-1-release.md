@@ -4,13 +4,17 @@ title: "Phalanx Duel v1.6.1: MCTS Ladders, Microtonal Audio & Khn / Klek Card Ba
 description: "What shipped in v1.6.0–v1.6.1, how to register for ladder play, and how to claim the free Khn and Klek card backs."
 article: true
 date_published: "2026-12-05"
-date_modified: "2026-12-05"
+date_modified: "2026-12-06"
 canonical_url: "https://phalanxduel.com/articles/v1-6-1-release/"
 ---
 
 <article class="card">
   <h1>Phalanx Duel v1.6.1: MCTS Ladders, Formal Proofs, Microtonal Audio &amp; Khn / Klek Card Backs</h1>
-  <p><strong>Play now at <a href="https://play.phalanxduel.com">play.phalanxduel.com</a></strong> &middot; Also published on <a href="https://www.just3ws.com/2026/12/05/phalanx-duel-v1-6-1-khn-klek-microtonal-ladders.html">just3ws.com</a> &middot; <a href="https://youtu.be/3_zq9QjqHKU">Watch v1.6.1 Walkthrough</a></p>
+  <p><strong>Play now at <a href="https://play.phalanxduel.com">play.phalanxduel.com</a></strong> &middot; Also published on <a href="https://www.just3ws.com/2026/12/05/phalanx-duel-v1-6-1-khn-klek-microtonal-ladders.html">just3ws.com</a> &middot; <a href="https://youtu.be/nq2xun11Kgs">Watch v1.6.1 Walkthrough</a></p>
+
+  <div class="video-embed" style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 10px; margin: 1.25rem 0;">
+    <iframe src="https://www.youtube.com/embed/nq2xun11Kgs" title="Phalanx Duel v1.6.1: Khn &amp; Klek Card Backs, Microtonal Audio &amp; Signup Flow" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;"></iframe>
+  </div>
 
   <h2>What's New in v1.6.0 &amp; v1.6.1</h2>
   <ul>
@@ -28,12 +32,12 @@ canonical_url: "https://phalanxduel.com/articles/v1-6-1-release/"
     <div class="card">
       <img src="/assets/images/card-backs/khn.webp" alt="Khn inspired card back" style="max-width: 220px; border-radius: 8px;">
       <h3>Khn</h3>
-      <p>Monochrome polka-dot iris mandala, 64-bar radial spectrum ring, and microtonal waveform hairlines.</p>
+      <p>Unofficial fan tribute &mdash; monochrome polka-dot iris mandala, 64-bar radial spectrum ring, and microtonal waveform hairlines.</p>
     </div>
     <div class="card">
       <img src="/assets/images/card-backs/klek.webp" alt="Klek inspired card back" style="max-width: 220px; border-radius: 8px;">
       <h3>Klek</h3>
-      <p>Industrial charcoal ink with an interlocking Lissajous stereo phase-loop and geometric dot-matrix grid.</p>
+      <p>Unofficial fan tribute &mdash; industrial charcoal ink with an interlocking Lissajous stereo phase-loop and geometric dot-matrix grid.</p>
     </div>
   </div>
 
