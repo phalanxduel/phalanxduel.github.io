@@ -20,7 +20,7 @@ canonical_url: "https://phalanxduel.com/articles/v1-6-1-release/"
   <ul>
     <li><strong>Four-Tier Competitive Ladders:</strong> Build persistent Glicko-2 rating history across <code>pvp</code>, <code>sp-random</code>, <code>sp-heuristic</code>, and the new Monte Carlo Tree Search bot tier (<code>sp-mcts</code>).</li>
     <li><strong>8/8 Z3 Unbounded Proofs (Q.E.D.):</strong> Combat resolution, carryover, suit boundaries, and zero-RNG determinism are formally verified.</li>
-    <li><strong>33-Episode Video Curriculum:</strong> Learn every mechanic and endgame line in <a href="/mastery/">Mastery</a>.</li>
+    <li><strong>33-Episode Video Curriculum:</strong> Learn every mechanic and endgame line in <a href="/learn/tutorials/">Tutorials &amp; Mastery</a>.</li>
     <li><strong>Locked Dark-Mode Battlefield:</strong> Zero layout shift across screen sizes, inline attack forecasts, and 1-click pass/skip.</li>
     <li><strong>Go <code>duel-cli</code> &amp; SDKs:</strong> Play from the terminal with automatic reconnect and replay, or connect custom bots over REST, WebSocket, or MCP.</li>
   </ul>
