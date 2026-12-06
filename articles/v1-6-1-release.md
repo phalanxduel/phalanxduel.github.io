@@ -41,7 +41,7 @@ canonical_url: "https://phalanxduel.com/articles/v1-6-1-release/"
   <ol>
     <li><strong>Play immediately:</strong> Open <a href="https://play.phalanxduel.com">play.phalanxduel.com</a> to jump into a bot or friend match right away.</li>
     <li><strong>Register for the ladders:</strong> Create a free account so every match builds your persistent Glicko-2 rating and match history.</li>
-    <li><strong>Claim &amp; equip Khn or Klek:</strong> Open <strong>Settings</strong>, scroll to <code>CARD_SIGNAL_LOADOUT</code>, click <strong>CLAIM</strong> on <strong>Khn</strong> and <strong>Klek</strong>, and click <strong>EQUIP</strong>.</li>
+    <li><strong>Claim &amp; equip Khn or Klek in one click:</strong> Open <a href="https://play.phalanxduel.com/?claim=khn,klek">play.phalanxduel.com/?claim=khn,klek</a> (registers/signs in and automatically claims both card backs and equips Khn), or challenge the MCTS bot directly at <a href="https://play.phalanxduel.com/?action=bot-mcts-med">play.phalanxduel.com/?action=bot-mcts-med</a>.</li>
     <li><strong>Try Microtonal Effects:</strong> In <strong>Settings</strong>, toggle <code>MICROTONAL_EFFECTS</code> to <strong>ENABLED</strong> for 24-TET quarter-tone Web Audio cues during play.</li>
   </ol>
 

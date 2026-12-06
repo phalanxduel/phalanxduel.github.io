@@ -125,13 +125,14 @@ variants:
           - "Standard 52-card deck"
           - "4x2 formation grid"
         ctas:
-          - label: "Play Now"
-            href: "https://play.phalanxduel.com/"
+          - label: "Play vs MCTS AI"
+            href: "https://play.phalanxduel.com/?action=bot-mcts-med"
             style: "primary"
             external: true
-          - label: "Register & Claim Card Backs"
-            href: "/articles/v1-6-1-release/"
+          - label: "Claim Khn & Klek Backs"
+            href: "https://play.phalanxduel.com/?claim=khn,klek"
             style: "secondary"
+            external: true
         asset_id: "mkt-hero-breach"
         friction_line: "Play instantly as a guest, or register for free to track your ladder ELO and claim the Khn & Klek card backs."
         preview_panel:
@@ -157,10 +158,10 @@ variants:
         body: "Phalanx Duel works in a browser, on a table, and in code."
         cards:
           - heading: "Register & Climb the Ladders"
-            body: "Create a free account on play.phalanxduel.com to build persistent match history across PvP and 3 bot tiers (including MCTS), and claim the free Khn & Klek card backs in Settings."
+            body: "Create a free account on play.phalanxduel.com to build persistent match history across PvP and 3 bot tiers (including MCTS), and claim the free Khn & Klek card backs."
             cta:
-              label: "v1.6.1 Release & Claim Guide"
-              href: "/articles/v1-6-1-release/"
+              label: "Register & Claim Khn + Klek"
+              href: "https://play.phalanxduel.com/?claim=khn,klek"
           - heading: "Play in Your Browser"
             body: "Free, with no signup required for practice. Start a match against a bot in seconds, or send a friend a link."
             cta:
