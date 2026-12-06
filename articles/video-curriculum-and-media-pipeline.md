@@ -32,14 +32,16 @@ Instead of hand-editing brittle screencasts that fall out of date on the next UI
 - **[Find Your Match History and Achievements](https://youtu.be/SsEbO-zg9bw)** (Ep. 14)
 - **[Rehearse a Tournament Table](https://youtu.be/GaUJ6qw8wnk)** (Ep. 17)
 
-## Featured Published Episodes (Suit Boundaries)
+## Featured Published & Queued Episodes (Suit Boundaries & Special Cards)
 
 - **[Spades: Double Damage That Reaches Life Points](https://youtu.be/HwG-Rc9etxo)** (Ep. 24)
 - **[Clubs: Double Overflow Between Cards](https://youtu.be/1QyU4BRa3Ps)** (Ep. 25)
 - **[Diamonds: Shield the Card Behind You](https://youtu.be/6cHN8lkjDqc)** (Ep. 26)
 - **[Hearts: Protect Your Life Points](https://youtu.be/R4IJDiA1brM)** (Ep. 27)
+- **[Classic Aces: Front-Rank Invulnerability & Ace-on-Ace Duel](/learn/tutorials/#season-7)** (Ep. 34 - queued for publication)
+- **[Classic Face Cards: Jack, Queen & King Hierarchy](/learn/tutorials/#season-7)** (Ep. 35 - queued for publication)
 
-Watch all 8 seasons (33 episodes) with full transcripts on the **[Video Tutorials Hub](/learn/tutorials/)**.
+Watch all 8 seasons (35 episodes, 33 published + 2 queued) with full transcripts on the **[Video Tutorials Hub](/learn/tutorials/)**.
 
 ## Canonical Sources & Attribution
 
