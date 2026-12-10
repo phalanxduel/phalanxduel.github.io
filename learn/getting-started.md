@@ -18,6 +18,8 @@ Phalanx Duel is a two-player tactical card game with **no randomness in combat**
 
 ## Watch First (about 25 seconds)
 
+<p class="small-note"><strong>Note:</strong> The embedded YouTube walkthrough below shows an earlier visual theme; the current live client at <a href="https://play.phalanxduel.com">play.phalanxduel.com</a> uses the updated slate-navy interface with lobby quick-start hints and locked-in move sync.</p>
+
 <p>
   <a href="https://youtu.be/{{ first_ep.youtube_id }}" target="_blank" rel="noopener noreferrer">
     <img src="https://i.ytimg.com/vi/{{ first_ep.youtube_id }}/hqdefault.jpg" alt="Video: {{ first_ep.title }}" loading="lazy" width="480" height="360" style="max-width: 100%; height: auto; border: 1px solid var(--color-border-up);">
@@ -65,12 +67,14 @@ Aces and face cards have extra eligibility limits. See the [Rules Summary]({{ '/
 
 ## Learn the Interface
 
-The game client does not interrupt you with pop-up tutorials. Instead:
+The lobby and game client keep onboarding non-intrusive:
 
-- Selecting an attacker previews the target lane before you commit.
-- The **engagement log** records every attack. Open **Analyst** to see the subtraction step by step, including which suit rules fired.
-- Use the **Help** control in the game to reopen the phase-by-phase guide at any time.
-- Open **Settings** for card backs, account options, and display preferences.
+- **Lobby quick guide & hints:** Expand **New to Phalanx Duel? Quick overview &amp; controls** in the lobby for a 3-point summary, or skim the one-line hints under each section. **OPEN_PUBLIC_MATCHES** only lists live tables with an actively connected opponent.
+- **No-email accounts (optional):** You can play immediately as a guest or create an account with just a handle and one-time recovery codes—no email required.
+- **Attack previews:** Selecting an attacker previews the target lane (`KILL`, `BREAK`, `LP`) before you commit.
+- **Locked-in moves on slow connections:** When you deploy, reinforce, or attack, your choice is marked `LOCKED` immediately and queued while syncing, with a non-blocking status bar and tactical tips if the network stalls.
+- **Engagement log:** Open **Analyst** to inspect every combat subtraction step by step, including which suit rules fired.
+- **Help &amp; Settings:** Use the **?** help link in the header or **Settings** for card backs, account recovery codes, and display preferences.
 
 ## Where to Go Next
 
