@@ -1,37 +1,38 @@
 :root {
-  --color-bg: #020205; /* The Void */
-  --color-surface: #0a0a0f;
-  --color-surface-up: #14141e;
-  --color-border: #222222;
-  --color-border-up: #444444;
+  color-scheme: dark;
+  --color-bg: #1c2433;
+  --color-surface: #253044;
+  --color-surface-up: #303d56;
+  --color-border: #4b5c7d;
+  --color-border-up: #677b9e;
 
-  /* Luminous Vector Palette (v1.1) */
-  --color-gold: #f0c040;
-  --color-gold-dim: #9a7828;
-  --color-gold-bright: #fff0a0;
-  --color-gold-glow: rgba(240, 192, 64, 0.3);
+  /* Slate-Navy Vector Palette (synced with play.phalanxduel.com) */
+  --color-gold: #fbbf24;
+  --color-gold-dim: #d97706;
+  --color-gold-bright: #fcd34d;
+  --color-gold-glow: rgba(251, 191, 36, 0.18);
 
-  --color-offense: #007aff; /* Neon Blue */
-  --color-offense-dim: #003a7a;
-  --color-offense-glow: rgba(0, 122, 255, 0.5);
+  --color-offense: #38bdf8;
+  --color-offense-dim: #0284c7;
+  --color-offense-glow: rgba(56, 189, 248, 0.25);
 
-  --color-defense: #ff2d55; /* Neon Red */
-  --color-defense-dim: #550a0a;
-  --color-defense-glow: rgba(255, 45, 85, 0.5);
+  --color-defense: #fb7185;
+  --color-defense-dim: #e11d48;
+  --color-defense-glow: rgba(251, 113, 133, 0.25);
 
-  --color-text: #e0e0e0;
-  --color-text-muted: #999999;
-  --color-muted: #999999; /* Required for a11y contract */
-  --color-text-dim: #767676;
+  --color-text: #f8fafc;
+  --color-text-muted: #cbd5e1;
+  --color-muted: #cbd5e1; /* Required for a11y contract */
+  --color-text-dim: #94a3b8;
 
   /* Semantic aliases */
-  --glow-defense: 0 0 10px rgba(255, 45, 85, 0.5), 0 0 20px rgba(255, 45, 85, 0.2);
-  --glow-offense: 0 0 10px rgba(0, 122, 255, 0.5), 0 0 20px rgba(0, 122, 255, 0.2);
-  --glow-text: 0 0 8px rgba(224, 224, 240, 0.3);
-  
+  --glow-defense: 0 4px 12px var(--color-defense-glow);
+  --glow-offense: 0 4px 12px var(--color-offense-glow);
+  --glow-text: none;
+
   /* Grid System - Trench Run Style */
-  --grid-line: rgba(0, 122, 255, 0.08);
-  --grid-line-bold: rgba(0, 122, 255, 0.15);
+  --grid-line: rgba(56, 189, 248, 0.08);
+  --grid-line-bold: rgba(56, 189, 248, 0.16);
   
   --font-main: "Inter", sans-serif;
   --font-display: "Barlow Condensed", "Inter", sans-serif;
