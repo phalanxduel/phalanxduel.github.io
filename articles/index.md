@@ -20,6 +20,7 @@ This five-part series documents Phalanx Duel from tabletop concept to production
 | **Part 3** | [Living Architecture: Diagrams, C4 & Freshness Gates](/articles/living-architecture-and-diagrams/) | Meta-diagram, 12 versioned wiki diagrams, Groma C4, `/library/` | `phalanxduel.com` | [just3ws.com](https://www.just3ws.com/2026/11/26/phalanx-duel-series-part-3-living-architecture-and-diagrams.html) |
 | **Part 4** | [The Engineering Process: Deterministic Engine & Multi-Client Platform](/articles/engineering-process/) | TypeScript engine, MatchActor, Go CLI, SwiftUI, MCP, OTel | `just3ws.com` | [just3ws.com (Canonical)](https://www.just3ws.com/2026/11/26/phalanx-duel-series-part-4-engineering-process-and-multi-client-platform.html) |
 | **Part 5** | [Automated Video Curriculum & Media Pipeline](/articles/video-curriculum-and-media-pipeline/) | 33-episode Playwright capture, telemetry proof, YouTube publishing | `just3ws.com` | [just3ws.com (Canonical)](https://www.just3ws.com/2026/11/26/phalanx-duel-series-part-5-automated-video-curriculum-and-media-pipeline.html) |
+| **Part 6** | [Autonomous Accounts: Email-Less Signup & LAN Promotion](/articles/autonomous-identity-and-lan-tournaments/) | Handle-first signup, recovery codes, Ed25519 LAN->Main, QR Device Flow | `phalanxduel.com` | — |
 
 ## Companion Surfaces
 
