@@ -13,6 +13,8 @@ defaults:
     values:
       layout: default
 exclude:
+  - bin
+  - docs
   - graphify-out
   - groma
   - backlog
@@ -24,3 +26,7 @@ exclude:
   - package.json
   - package-lock.json
   - AGENTS.md
+  - README.md
+  - STYLE_GUIDE.md
+  - CODE_OF_CONDUCT.md
+  - CONTRIBUTING.md

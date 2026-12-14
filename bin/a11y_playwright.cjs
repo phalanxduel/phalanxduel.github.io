@@ -33,7 +33,7 @@ function extractRoutes(baseurl) {
     if (!route.startsWith('/')) route = `/${route}`;
     if (!route.endsWith('/')) route = `${route}/`;
     return route;
-  }).filter((route) => !route.startsWith('/backlog/') && route !== '/play/');
+  }).filter((route) => !route.startsWith('/backlog/') && !route.startsWith('/library/') && route !== '/play/');
 
   return [...new Set(routes)].sort();
 }

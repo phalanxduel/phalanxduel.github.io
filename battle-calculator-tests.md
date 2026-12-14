@@ -2,6 +2,8 @@
 title: Battle Calculator Tests
 description: In-browser unit test criteria and pass/fail results for the battle calculator.
 qunit: true
+robots: noindex,follow
+sitemap: false
 ---
 
 ## Battle Calculator Unit Tests
