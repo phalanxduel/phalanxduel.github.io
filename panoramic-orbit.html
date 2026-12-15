@@ -1,0 +1,823 @@
+---
+layout: default
+title: 4D Panoramic Orbit & Combat Cascade Sequencer
+description: Interactive 3D Panoramic View topology and Tron Grid flythrough for Phalanx Duel v3.0 across L1 Clients, L2 Fastify/Fog-of-War, L3 Deterministic Engine, and L4 Hash-Chained Ledger & Z3 Proofs.
+permalink: /panoramic-orbit/
+---
+
+<style>
+  .pd3d-wrap { margin: 1.25rem 0 2rem; }
+  .pd3d-shell {
+    position: relative; width: 100%; height: 740px; min-height: 620px;
+    background: radial-gradient(circle at 50% 38%, #0f1d36 0%, #070d1a 58%, #03060d 100%);
+    border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 14px;
+    overflow: hidden; color: #e2e8f0;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+  .pd3d-shell.cinema-mode { position: fixed; inset: 0; height: 100vh; width: 100vw; border-radius: 0; border: 0; z-index: 9999; }
+  .pd3d-shell.cinema-mode .pd3d-hud-top,
+  .pd3d-shell.cinema-mode .pd3d-dock-left,
+  .pd3d-shell.cinema-mode .pd3d-guide,
+  .pd3d-shell.cinema-mode .pd3d-inspector,
+  .pd3d-shell.cinema-mode .pd3d-scrubber { display: none !important; }
+  .pd3d-canvas { display: block; width: 100%; height: 100%; cursor: grab; }
+  .pd3d-canvas:active { cursor: grabbing; }
+  .pd3d-hud-top {
+    position: absolute; top: 10px; left: 12px; right: 12px;
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 0.6rem;
+    pointer-events: none; flex-wrap: wrap;
+  }
+  .pd3d-glass {
+    pointer-events: auto; background: rgba(10, 18, 34, 0.86); backdrop-filter: blur(10px);
+    border: 1px solid rgba(56, 189, 248, 0.28); border-radius: 12px; padding: 0.58rem 0.8rem;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+  }
+  .pd3d-title { margin: 0; font-size: 0.88rem; font-weight: 800; letter-spacing: 0.05em; color: #f8fafc; display: flex; align-items: center; gap: 0.45rem; }
+  .pd3d-dot-live { width: 8px; height: 8px; border-radius: 999px; background: #22d3ee; display: inline-block; box-shadow: 0 0 8px #22d3ee; }
+  .pd3d-sub { margin: 0.16rem 0 0; font-size: 0.7rem; color: #94a3b8; }
+  .pd3d-controls { display: flex; gap: 0.28rem; flex-wrap: wrap; align-items: center; }
+  .pd3d-btn {
+    background: rgba(15, 23, 42, 0.92); color: #cbd5e1;
+    border: 1px solid rgba(148, 163, 184, 0.32); border-radius: 7px;
+    padding: 0.28rem 0.5rem; font-size: 0.7rem; font-weight: 600;
+    cursor: pointer; text-decoration: none; transition: all 0.15s ease;
+  }
+  .pd3d-btn:hover, .pd3d-btn.is-active { background: rgba(14, 165, 233, 0.25); border-color: #38bdf8; color: #f8fafc; }
+  .pd3d-btn.tron-active { background: rgba(34, 211, 238, 0.28); border-color: #22d3ee; color: #ecfeff; box-shadow: 0 0 14px rgba(34, 211, 238, 0.45); }
+  .pd3d-dock-left {
+    position: absolute; top: 108px; left: 12px; width: 292px; max-width: calc(100% - 24px);
+    max-height: calc(100% - 178px); overflow-y: auto;
+  }
+  .pd3d-label { display: block; font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #94a3b8; margin-top: 0.45rem; }
+  .pd3d-select {
+    width: 100%; background: #0b1220; color: #f1f5f9;
+    border: 1px solid rgba(148, 163, 184, 0.35); border-radius: 7px;
+    padding: 0.32rem 0.44rem; font-size: 0.73rem; margin-top: 0.2rem;
+  }
+  .pd3d-seq-bar { display: flex; gap: 0.26rem; align-items: center; margin-top: 0.4rem; flex-wrap: wrap; }
+  .pd3d-compare-box {
+    margin-top: 0.48rem; padding: 0.48rem; border-radius: 8px;
+    background: rgba(15, 23, 42, 0.78); border: 1px solid rgba(244, 114, 182, 0.38);
+    font-size: 0.72rem; line-height: 1.45;
+  }
+  .pd3d-inspector {
+    position: absolute; right: 12px; bottom: 62px; width: 320px; max-width: calc(100% - 24px);
+    max-height: 48%; overflow-y: auto;
+  }
+  .pd3d-guide {
+    position: absolute; right: 12px; top: 108px; width: 320px; max-width: calc(100% - 24px);
+    max-height: 52%; overflow-y: auto; font-size: 0.72rem; line-height: 1.48; z-index: 20;
+  }
+  .pd3d-guide h3 { margin: 0.5rem 0 0.2rem; font-size: 0.74rem; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.05em; }
+  .pd3d-guide ul { margin: 0.2rem 0 0; padding-left: 1rem; color: #cbd5e1; }
+  .pd3d-guide li { margin-bottom: 0.22rem; }
+  .pd3d-scrubber {
+    position: absolute; left: 12px; right: 12px; bottom: 10px;
+    display: flex; gap: 0.3rem; align-items: center; overflow-x: auto; padding: 0.42rem 0.66rem;
+  }
+  .pd3d-step-chip {
+    flex-shrink: 0; font-size: 0.69rem; font-weight: 600; padding: 0.2rem 0.5rem;
+    border-radius: 999px; background: rgba(15, 23, 42, 0.92); color: #cbd5e1;
+    border: 1px solid rgba(148, 163, 184, 0.3); cursor: pointer;
+  }
+  .pd3d-step-chip.is-current { background: rgba(34, 211, 238, 0.28); border-color: #22d3ee; color: #ffffff; }
+  .pd3d-kv { display: grid; grid-template-columns: 88px 1fr; gap: 0.22rem 0.4rem; font-size: 0.72rem; margin-top: 0.4rem; }
+  .pd3d-k { color: #94a3b8; font-weight: 600; }
+  .pd3d-v { color: #f1f5f9; word-break: break-word; }
+  .pd3d-v code { color: #7dd3fc; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 0.69rem; }
+</style>
+
+<h1>Phalanx Duel · 4D Panoramic Orbit &amp; Combat Cascade</h1>
+<p class="small-note">
+  Explore the full-stack deterministic architecture of Phalanx Duel v{{ site.data.meta.version }} (Rules Spec v3.0) in 4D:
+  <strong>X</strong> longitudinal match &amp; turn lifecycle, <strong>Y</strong> architectural strata (<code>L1</code> Clients -&gt; <code>L2</code> Fastify/Fog-of-War -&gt; <code>L3</code> Deterministic Engine -&gt; <code>L4</code> Hash-Chained Ledger &amp; Z3 Proofs), and <strong>Z</strong> context planes (<code>Z0</code> Active Duel, <code>Z-</code> Invariant Offramps, <code>Z+</code> Spectator/Replay/OTel).
+</p>
+
+<div class="pd3d-wrap">
+  <div class="pd3d-shell" id="pd3dShell">
+    <canvas id="pd3dCanvas" class="pd3d-canvas"></canvas>
+
+    <div class="pd3d-hud-top">
+      <div class="pd3d-glass">
+        <h2 class="pd3d-title">
+          <span class="pd3d-dot-live"></span>
+          PHALANX DUEL · 4D PANORAMIC ORBIT
+        </h2>
+        <p class="pd3d-sub" id="pd3dStatus">26 nodes · 5 deterministic journeys · Z3 unbounded proofs + 2,355,388 finite cases</p>
+      </div>
+
+      <div class="pd3d-glass pd3d-controls">
+        <button type="button" class="pd3d-btn is-active" data-preset="iso">Iso 4D</button>
+        <button type="button" class="pd3d-btn" data-preset="front">Front</button>
+        <button type="button" class="pd3d-btn" data-preset="top">Top</button>
+        <button type="button" class="pd3d-btn" data-preset="side">Stack</button>
+        <button type="button" class="pd3d-btn" data-preset="replay">Z+ Replay</button>
+        <button type="button" class="pd3d-btn" id="pd3dTronBtn" title="Shortcut: T">Tron Grid</button>
+        <button type="button" class="pd3d-btn is-active" id="pd3dAutoBtn">Auto-Orbit</button>
+        <button type="button" class="pd3d-btn" id="pd3dExportBtn">Export PNG</button>
+        <button type="button" class="pd3d-btn" id="pd3dGuideBtn" title="Shortcut: G">? Legend</button>
+      </div>
+    </div>
+
+    <aside class="pd3d-glass pd3d-dock-left">
+      <strong style="font-size: 0.74rem; color: #38bdf8;">LAYERS &amp; JOURNEY SEQUENCER</strong>
+      <div class="pd3d-seq-bar">
+        <button type="button" class="pd3d-btn is-active" data-layer="L1">L1</button>
+        <button type="button" class="pd3d-btn is-active" data-layer="L2">L2</button>
+        <button type="button" class="pd3d-btn is-active" data-layer="L3">L3</button>
+        <button type="button" class="pd3d-btn is-active" data-layer="L4">L4</button>
+      </div>
+
+      <label class="pd3d-label" for="pd3dJourneyA">Primary Journey (Path A - Cyan)</label>
+      <select id="pd3dJourneyA" class="pd3d-select">
+        <option value="">All Journeys (Whole Architecture)</option>
+      </select>
+
+      <label class="pd3d-label" for="pd3dJourneyB">Compare Against (Path B - Magenta)</label>
+      <select id="pd3dJourneyB" class="pd3d-select">
+        <option value="">None (Single Path / Whole System)</option>
+      </select>
+
+      <div class="pd3d-seq-bar">
+        <button type="button" class="pd3d-btn" id="pd3dPrevStep">◀ Prev</button>
+        <button type="button" class="pd3d-btn" id="pd3dPlayBtn">▶ Play</button>
+        <button type="button" class="pd3d-btn" id="pd3dNextStep">Next ▶</button>
+        <button type="button" class="pd3d-btn is-active" id="pd3dFollowBtn">Follow Cam</button>
+      </div>
+      <div id="pd3dStepStatus" style="margin-top: 0.34rem; font-size: 0.7rem; color: #94a3b8;">
+        Select a journey or press T for Tron Grid Flythrough.
+      </div>
+      <div id="pd3dCompareBox" class="pd3d-compare-box" style="display: none;"></div>
+    </aside>
+
+    <aside class="pd3d-glass pd3d-guide" id="pd3dGuide" style="display: none;">
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <strong style="font-size: 0.78rem; color: #f8fafc;">PHALANX 4D FIELD GUIDE</strong>
+        <button type="button" class="pd3d-btn" id="pd3dCloseGuide">Hide</button>
+      </div>
+      <h3>4D Spatial Axes</h3>
+      <ul>
+        <li><strong>X (Longitudinal):</strong> Ingress &rarr; Lobby &rarr; Turn Start &rarr; Combat Cascade &rarr; Cleanup &rarr; Ledger Closeout.</li>
+        <li><strong>Y (Latitudinal Stack):</strong> <code>L1</code> Clients/Edge, <code>L2</code> Fastify/Fog-of-War, <code>L3</code> Deterministic Engine, <code>L4</code> Ledger/Postgres/Z3.</li>
+        <li><strong>Z (Context Planes):</strong> <code>Z0</code> Active Duel, <code>Z-</code> Invariant Offramps, <code>Z+</code> Spectator/Replay/OTel.</li>
+      </ul>
+      <h3>Shortcuts</h3>
+      <ul>
+        <li><code>T</code> Tron Grid Flythrough · <code>Space</code> Play/Pause · <code>← / →</code> Step · <code>G</code> Legend · <code>Drag</code> Orbit · <code>Shift+Drag</code> Pan · <code>Scroll</code> Zoom.</li>
+      </ul>
+    </aside>
+
+    <aside class="pd3d-glass pd3d-inspector" id="pd3dInspector">
+      <strong style="font-size: 0.78rem; color: #f8fafc;" id="pd3dInspTitle">Select any node</strong>
+      <div class="pd3d-kv" id="pd3dInspBody">
+        <div class="pd3d-k">Hint</div>
+        <div class="pd3d-v">Click any node in 3D space to inspect its layer, invariant, Z3 theorem, and source subsystem.</div>
+      </div>
+    </aside>
+
+    <div class="pd3d-glass pd3d-scrubber" id="pd3dScrubber">
+      <span style="font-size: 0.7rem; color: #94a3b8;">Select a Path A journey to step through its sequence.</span>
+    </div>
+  </div>
+</div>
+
+<section class="card">
+  <h2>Watch the Bidirectional UI &lt;-&gt; 4D Panoramic Walkthrough</h2>
+  <p>Maps Phalanx Duel's live site UI (8-Phase Turn Lifecycle, Suit Boundary Math, and Living Architecture) back and forth against the interactive 4D Orbit, Combat Cascade, Z- Offramps, and Z+ Fog-of-War Replay Plane.</p>
+  <figure style="margin: 1rem 0 0;">
+    <video controls muted loop playsinline preload="metadata" poster="{{ '/assets/images/phalanx-ui-4d-poster.png' | relative_url }}" style="width: 100%; border-radius: 10px; border: 1px solid rgba(56, 189, 248, 0.35); background: #03060d;">
+      <source src="{{ '/assets/video/phalanx-ui-4d-walkthrough.mp4' | relative_url }}" type="video/mp4">
+      <a href="{{ '/assets/video/phalanx-ui-4d-walkthrough.mp4' | relative_url }}">Download Phalanx Duel UI &lt;-&gt; 4D Walkthrough (MP4)</a>
+    </video>
+  </figure>
+</section>
+
+<section class="card">
+  <h2>Watch the 1080p Tron Grid Flythrough</h2>
+  <p>Captured directly from this interactive 4D engine: swoops across <code>L1-L4</code> strata, traces Ranked PvP vs. Classic Ace Invulnerability (Z3 Proof 6), inspects Pass-Limit Forfeit offramps, and crosses into the Spectator Fog-of-War &amp; SHA-256 Replay plane.</p>
+  <figure style="margin: 1rem 0 0;">
+    <video controls muted loop playsinline preload="metadata" poster="{{ '/assets/images/phalanx-4d-tron-poster.png' | relative_url }}" style="width: 100%; border-radius: 10px; border: 1px solid rgba(56, 189, 248, 0.35); background: #03060d;">
+      <source src="{{ '/assets/video/phalanx-4d-tron-flythrough.mp4' | relative_url }}" type="video/mp4">
+      <a href="{{ '/assets/video/phalanx-4d-tron-flythrough.mp4' | relative_url }}">Download Phalanx Duel 4D Flythrough (MP4)</a>
+    </video>
+  </figure>
+</section>
+
+<section class="card">
+  <h2>Related Living Architecture Surfaces</h2>
+  <ul class="quick-list">
+    <li><a href="{{ '/technical-details/' | relative_url }}">Technical Details</a>: 8-phase turn lifecycle, Suit Boundary order (Shield -&gt; Weapon -&gt; Clamp), and Glicko-2 ratings.</li>
+    <li><a href="{{ '/library/architecture/' | relative_url }}">Interactive Groma C4 Architecture Map</a>: System context, containers, and component drill-down.</li>
+    <li><a href="{{ '/articles/living-architecture-and-diagrams/' | relative_url }}">Part 3: Living Architecture, Diagrams &amp; Freshness Gates</a>: Version headers and 90-day reconfirmation enforcement.</li>
+    <li><a href="https://www.just3ws.com/panoramic-view/">Panoramic View Method (just3ws.com)</a>: 4D cartography across enterprise monoliths, media pipelines, and Phalanx Duel.</li>
+  </ul>
+</section>
+
+<script>
+(function () {
+  var canvas = document.getElementById("pd3dCanvas");
+  if (!canvas) return;
+  var ctx = canvas.getContext("2d");
+
+  var urlParams = new URLSearchParams(window.location.search);
+  var shellEl = document.getElementById("pd3dShell");
+  var initialCinema = urlParams.get("cinema") === "1";
+  var initialTron = urlParams.get("mode") === "tron";
+  if (initialCinema && shellEl) shellEl.classList.add("cinema-mode");
+
+  var NODES = [
+    // L1: Clients & Edge (y = -130)
+    { uid: "preact_spa", id: "preact_spa", label: "Preact SPA (:5173)", kind: "startEvent", layer: "L1", stage: "ingress", x: -500, y: -130, z: -60, status: "ok", proof: "Browser RUM + WebSocket /ws", source: "client/src/ (Preact 10.29 + Vite)" },
+    { uid: "go_cli_mcp", id: "go_cli_mcp", label: "Go CLI / SwiftUI / MCP", kind: "startEvent", layer: "L1", stage: "ingress", x: -500, y: -130, z: 75, status: "ok", proof: "Cross-platform protocol parity", source: "clients/go/duel-cli & packages/mcp-server" },
+    { uid: "edge_tls", id: "edge_tls", label: "Fly.io / Nginx TLS Edge", kind: "task", layer: "L1", stage: "ingress", x: -350, y: -130, z: 0, status: "ok", proof: "WSS + HTTPS termination", source: "play.phalanxduel.com / *.lan.phalanxduel.com" },
+
+    // L2: Fastify Server & Fog of War (y = -20)
+    { uid: "fastify_ws", id: "fastify_ws", label: "Fastify :3001 (/ws & REST)", kind: "task", layer: "L2", stage: "auth", x: -240, y: -20, z: -40, status: "ok", proof: "Hybrid WS + REST fallback", source: "server/src/ (Fastify 5 + TS)" },
+    { uid: "zod_gate", id: "zod_gate", label: "Zod Schema & Auth Gate", kind: "gateway", layer: "L2", stage: "auth", x: -120, y: -20, z: -40, status: "ok", proof: "100% strict schema validation", source: "@phalanxduel/shared (Zod contracts)" },
+    { uid: "invalid_action", id: "invalid_action", label: "Invalid Action Reject", kind: "endEvent", is_error: true, layer: "L2", stage: "auth", x: -120, y: -20, z: -225, status: "error", proof: "Zero illegal state mutation", source: "server/src/ws/action-validator.ts" },
+    { uid: "fog_projection", id: "fog_projection", label: "Fog-of-War Projection", kind: "task", layer: "L2", stage: "closeout", x: 340, y: -20, z: 215, status: "ok", proof: "Observer noninterference verified", source: "server/src/projection/viewer.ts" },
+    { uid: "glicko2", id: "glicko2", label: "Glicko-2 Matchmaker", kind: "task", layer: "L2", stage: "closeout", x: 470, y: -20, z: -40, status: "ok", proof: "4 ladders (PvP, Easy/Med/MCTS)", source: "server/src/ratings/glicko2.ts" },
+
+    // L3: Deterministic Engine (@phalanxduel/engine) (y = 95)
+    { uid: "start_turn", id: "start_turn", label: "StartTurn", kind: "task", layer: "L3", stage: "turn", x: -30, y: 95, z: -40, status: "ok", proof: "8-phase deterministic FSM", source: "packages/engine/src/fsm.ts" },
+    { uid: "deploy_phase", id: "deploy_phase", label: "DeploymentPhase (opt)", kind: "task", layer: "L3", stage: "turn", x: 70, y: 95, z: -95, status: "ok", proof: "Draw 12 / alternate deploy", source: "packages/engine/src/phases/deploy.ts" },
+    { uid: "attack_phase", id: "attack_phase", label: "AttackPhase", kind: "task", layer: "L3", stage: "combat", x: 140, y: 95, z: -40, status: "ok", proof: "Origin attacker immutable", source: "packages/engine/src/phases/attack.ts" },
+    { uid: "ace_face_gate", id: "ace_face_gate", label: "Ace & Face Eligibility Gate", kind: "gateway", layer: "L3", stage: "combat", x: 215, y: 95, z: -40, status: "ok", proof: "Z3 Proof 6 (Ace Invulnerability)", source: "docs/formal/phalanx_duel_proofs.smt2" },
+    { uid: "ace_stop", id: "ace_stop", label: "Ace Invulnerable Stop", kind: "endEvent", is_error: true, layer: "L3", stage: "combat", x: 215, y: 95, z: -225, status: "degraded", proof: "absorbed=1, hp_after=1 (unsat)", source: "Z3 Proof 6" },
+    { uid: "suit_boundary", id: "suit_boundary", label: "Suit Cascade: Shield->Weapon", kind: "gateway", layer: "L3", stage: "combat", x: 300, y: 95, z: -40, status: "ok", proof: "Z3 Proofs 1-5 (2,355,388 cases)", source: "Diamonds/Clubs -> Hearts/Spades" },
+    { uid: "cleanup_reinforce", id: "cleanup_reinforce", label: "Cleanup & Reinforcement", kind: "task", layer: "L3", stage: "cleanup", x: 385, y: 95, z: -40, status: "ok", proof: "Front-rank promotion deterministic", source: "packages/engine/src/phases/cleanup.ts" },
+    { uid: "draw_end_turn", id: "draw_end_turn", label: "DrawPhase & EndTurn", kind: "task", layer: "L3", stage: "cleanup", x: 465, y: 95, z: -40, status: "ok", proof: "TLA+ liveness verified", source: "docs/formal/PhalanxDuelV3.tla" },
+    { uid: "pass_limit_gate", id: "pass_limit_gate", label: "Pass Limit / Termination Gate", kind: "gateway", layer: "L3", stage: "turn", x: 70, y: 95, z: -175, status: "ok", proof: "Consecutive/total pass forfeit", source: "packages/engine/src/termination.ts" },
+    { uid: "forfeit_gameover", id: "forfeit_gameover", label: "Forfeit / GameOver", kind: "endEvent", is_error: true, layer: "L3", stage: "closeout", x: 320, y: 95, z: -225, status: "error", proof: "Deterministic match closeout", source: "packages/engine/src/termination.ts" },
+
+    // L4: Ledger, Postgres, OTel & Formal Proofs (y = 205)
+    { uid: "turn_hash", id: "turn_hash", label: "SHA-256 turnHash Witness", kind: "task", layer: "L4", stage: "closeout", x: 280, y: 205, z: -40, status: "ok", proof: "Tamper-evident state hash", source: "packages/engine/src/hash.ts" },
+    { uid: "action_ledger", id: "action_ledger", label: "Append-Only Action Ledger", kind: "endEvent", layer: "L4", stage: "closeout", x: 440, y: 205, z: -40, status: "ok", proof: "Postgres 17 / Neon crash-safe", source: "phalanxduel_development / Neon" },
+    { uid: "z3_proofs", id: "z3_proofs", label: "Z3 Unbounded Proofs (unsat)", kind: "task", layer: "L4", stage: "combat", x: 140, y: 205, z: 110, status: "ok", proof: "QF_LIA proofs over all Z", source: "docs/formal/phalanx_duel_proofs.smt2" },
+    { uid: "replay_scrubber", id: "replay_scrubber", label: "Replay Step Scrubber", kind: "endEvent", layer: "L4", stage: "closeout", x: 440, y: 205, z: 215, status: "ok", proof: "GET /api/matches/:id/replay?step=N", source: "server/src/routes/replay.ts" },
+    { uid: "otel_collector", id: "otel_collector", label: "OTel Collector (:4318)", kind: "task", layer: "L4", stage: "auth", x: -40, y: 205, z: 215, status: "ok", proof: "W3C traceparent spans & RUM", source: "https://o2.localhost & jaeger.localhost" }
+  ];
+
+  var EDGES = [
+    { from: "preact_spa", to: "edge_tls" },
+    { from: "go_cli_mcp", to: "edge_tls" },
+    { from: "edge_tls", to: "fastify_ws" },
+    { from: "fastify_ws", to: "zod_gate" },
+    { from: "zod_gate", to: "invalid_action", is_error: true },
+    { from: "zod_gate", to: "start_turn" },
+    { from: "start_turn", to: "deploy_phase" },
+    { from: "deploy_phase", to: "attack_phase" },
+    { from: "start_turn", to: "attack_phase" },
+    { from: "start_turn", to: "pass_limit_gate", is_error: true },
+    { from: "pass_limit_gate", to: "forfeit_gameover", is_error: true },
+    { from: "attack_phase", to: "ace_face_gate" },
+    { from: "ace_face_gate", to: "ace_stop", is_error: true },
+    { from: "ace_face_gate", to: "suit_boundary" },
+    { from: "suit_boundary", to: "cleanup_reinforce" },
+    { from: "cleanup_reinforce", to: "draw_end_turn" },
+    { from: "draw_end_turn", to: "turn_hash" },
+    { from: "turn_hash", to: "action_ledger" },
+    { from: "action_ledger", to: "glicko2" },
+    { from: "forfeit_gameover", to: "action_ledger", is_error: true },
+    { from: "suit_boundary", to: "z3_proofs", bridge: true },
+    { from: "fastify_ws", to: "otel_collector", bridge: true },
+    { from: "action_ledger", to: "replay_scrubber", bridge: true },
+    { from: "draw_end_turn", to: "fog_projection", bridge: true },
+    { from: "fog_projection", to: "replay_scrubber", bridge: true }
+  ];
+
+  var JOURNEYS = [
+    {
+      id: "ranked_pvp_turn",
+      label: "Ranked PvP Turn (Golden 8-Phase Cascade)",
+      kind: "canonical",
+      steps: ["preact_spa", "edge_tls", "fastify_ws", "zod_gate", "start_turn", "deploy_phase", "attack_phase", "ace_face_gate", "suit_boundary", "cleanup_reinforce", "draw_end_turn", "turn_hash", "action_ledger", "glicko2"]
+    },
+    {
+      id: "classic_ace_stop",
+      label: "Classic Ace Invulnerability Stop (Z3 Proof 6)",
+      kind: "proof",
+      steps: ["preact_spa", "edge_tls", "fastify_ws", "zod_gate", "start_turn", "attack_phase", "ace_face_gate", "ace_stop"]
+    },
+    {
+      id: "pass_limit_forfeit",
+      label: "Pass-Limit Forfeit Offramp (Z- Termination)",
+      kind: "offramp",
+      steps: ["preact_spa", "edge_tls", "fastify_ws", "zod_gate", "start_turn", "pass_limit_gate", "forfeit_gameover", "action_ledger", "glicko2"]
+    },
+    {
+      id: "spectator_replay",
+      label: "Spectator Fog-of-War & SHA-256 Replay (Z+)",
+      kind: "replay",
+      steps: ["preact_spa", "edge_tls", "fastify_ws", "otel_collector", "fog_projection", "replay_scrubber"]
+    },
+    {
+      id: "mcp_agent_sparring",
+      label: "MCP Agent / Go CLI REST Action + OTel Span",
+      kind: "agent",
+      steps: ["go_cli_mcp", "edge_tls", "fastify_ws", "zod_gate", "start_turn", "attack_phase", "ace_face_gate", "suit_boundary", "z3_proofs"]
+    }
+  ];
+
+  var STAGE_HEADERS = [
+    { label: "INGRESS", x: -450 },
+    { label: "AUTH & ZOD", x: -180 },
+    { label: "TURN START", x: 30 },
+    { label: "COMBAT CASCADE", x: 240 },
+    { label: "CLEANUP & LEDGER", x: 430 }
+  ];
+
+  var Z_PLANES = [
+    { z: -225, label: "Z- · INVARIANT & FORFEIT OFFRAMPS", color: "#ef4444" },
+    { z: -40, label: "Z0 · ACTIVE DUEL ENGINE (v3.0)", color: "#38bdf8" },
+    { z: 215, label: "Z+ · SPECTATOR / REPLAY / OTEL", color: "#a855f7" }
+  ];
+
+  var STRATA = [
+    { id: "L1", y: -130, label: "L1 · CLIENTS (PREACT / GO CLI / SWIFTUI / MCP)", fill: "rgba(56, 189, 248, 0.11)", stroke: "rgba(56, 189, 248, 0.38)", accent: "#38bdf8" },
+    { id: "L2", y: -20, label: "L2 · FASTIFY :3001 / ZOD / FOG OF WAR / GLICKO-2", fill: "rgba(34, 197, 94, 0.09)", stroke: "rgba(34, 197, 94, 0.34)", accent: "#4ade80" },
+    { id: "L3", y: 95, label: "L3 · DETERMINISTIC ENGINE (@phalanxduel/engine)", fill: "rgba(168, 85, 247, 0.11)", stroke: "rgba(168, 85, 247, 0.38)", accent: "#c084fc" },
+    { id: "L4", y: 205, label: "L4 · SHA-256 LEDGER / POSTGRES 17 / OTEL / Z3 PROOFS", fill: "rgba(245, 158, 11, 0.09)", stroke: "rgba(245, 158, 11, 0.34)", accent: "#fbbf24" }
+  ];
+
+  var nodeMap = {};
+  NODES.forEach(function (n) { nodeMap[n.uid] = n; });
+
+  var state = {
+    visibleLayers: { L1: true, L2: true, L3: true, L4: true },
+    yaw: -0.44, pitch: 0.28, targetYaw: -0.44, targetPitch: 0.28,
+    zoom: 0.92, targetZoom: 0.92, panX: 0, panY: 0, targetPanX: 0, targetPanY: 0,
+    autoOrbit: true, followCamera: true, playing: false, playTimer: null,
+    tronMode: false, tronStartSec: null, tronDuration: 24.0, tronActTitle: "", tronActSub: "", cinemaMode: initialCinema,
+    journeyA: null, journeyB: null, seqIndex: 0,
+    dragging: false, panning: false, lastX: 0, lastY: 0,
+    hoveredId: null, selectedId: "suit_boundary", projected: []
+  };
+
+  var PRESETS = {
+    iso: { yaw: -0.44, pitch: 0.28, zoom: 0.92, panX: 0, panY: 0 },
+    front: { yaw: 0.0, pitch: 0.04, zoom: 0.96, panX: 0, panY: 0 },
+    top: { yaw: 0.0, pitch: 1.25, zoom: 0.86, panX: 0, panY: 0 },
+    side: { yaw: -1.42, pitch: 0.12, zoom: 0.96, panX: 0, panY: 0 },
+    replay: { yaw: 0.42, pitch: 0.24, zoom: 1.15, panX: -40, panY: -10 }
+  };
+
+  function resize() {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var rect = canvas.getBoundingClientRect();
+    canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+    canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  window.addEventListener("resize", resize);
+  resize();
+
+  function project(x, y, z) {
+    var cy = Math.cos(state.yaw), sy = Math.sin(state.yaw);
+    var cp = Math.cos(state.pitch), sp = Math.sin(state.pitch);
+    var rx = x * cy - z * sy;
+    var rz = x * sy + z * cy;
+    var ry = y * cp - rz * sp;
+    var rz2 = y * sp + rz * cp;
+    var depth = Math.max(80, 1140 + rz2);
+    var scale = (920 * state.zoom) / depth;
+    return { x: canvas.clientWidth * 0.5 + state.panX + rx * scale, y: canvas.clientHeight * 0.5 + state.panY + ry * scale, scale: scale, depth: depth };
+  }
+
+  function drawPill(x, y, text, borderCol, textCol) {
+    ctx.font = "700 9.5px 'JetBrains Mono', ui-monospace, monospace";
+    var tw = ctx.measureText(text).width;
+    ctx.fillStyle = "rgba(7, 13, 26, 0.86)";
+    ctx.strokeStyle = borderCol;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.roundRect(x, y - 12, tw + 12, 17, 5);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = textCol;
+    ctx.fillText(text, x + 6, y);
+  }
+
+  function smoothstep(t) { var c = Math.max(0, Math.min(1, t)); return c * c * (3 - 2 * c); }
+  function lerp(a, b, t) { return a + (b - a) * t; }
+
+  function showInspector(node) {
+    if (!node) return;
+    state.selectedId = node.uid;
+    document.getElementById("pd3dInspTitle").textContent = node.label;
+    document.getElementById("pd3dInspBody").innerHTML =
+      '<div class="pd3d-k">Layer</div><div class="pd3d-v"><code>' + node.layer + '</code> · ' + node.kind + '</div>' +
+      '<div class="pd3d-k">Stage</div><div class="pd3d-v"><code>' + node.stage + '</code></div>' +
+      '<div class="pd3d-k">Invariant</div><div class="pd3d-v">' + node.proof + '</div>' +
+      '<div class="pd3d-k">Source</div><div class="pd3d-v"><code>' + node.source + '</code></div>';
+  }
+
+  function drawStrataAndAxes() {
+    STRATA.forEach(function (plane) {
+      if (!state.visibleLayers[plane.id]) return;
+      var c = [project(-560, plane.y, -260), project(560, plane.y, -260), project(560, plane.y, 260), project(-560, plane.y, 260)];
+      ctx.beginPath(); ctx.moveTo(c[0].x, c[0].y);
+      for (var i = 1; i < 4; i++) ctx.lineTo(c[i].x, c[i].y);
+      ctx.closePath(); ctx.fillStyle = plane.fill; ctx.fill();
+      ctx.strokeStyle = plane.stroke; ctx.lineWidth = 1; ctx.stroke();
+
+      ctx.strokeStyle = "rgba(148, 163, 184, 0.06)";
+      for (var gx = -400; gx <= 400; gx += 200) {
+        var g1 = project(gx, plane.y, -260), g2 = project(gx, plane.y, 260);
+        ctx.beginPath(); ctx.moveTo(g1.x, g1.y); ctx.lineTo(g2.x, g2.y); ctx.stroke();
+      }
+      drawPill(c[0].x + 6, c[0].y + 14, plane.label, plane.stroke, plane.accent);
+    });
+
+    STAGE_HEADERS.forEach(function (st) {
+      var p = project(st.x, -195, -40);
+      drawPill(p.x - 42, p.y, st.label, "rgba(148, 163, 184, 0.35)", "#e2e8f0");
+    });
+
+    Z_PLANES.forEach(function (zp) {
+      var p = project(480, -145, zp.z);
+      drawPill(p.x - 60, p.y, zp.label, zp.color, zp.color);
+    });
+  }
+
+  function drawEdges(nowSec, dimmed) {
+    EDGES.forEach(function (e, idx) {
+      var a = nodeMap[e.from], b = nodeMap[e.to];
+      if (!a || !b || !state.visibleLayers[a.layer] || !state.visibleLayers[b.layer]) return;
+      var p1 = project(a.x, a.y, a.z), p2 = project(b.x, b.y, b.z);
+      ctx.save();
+      ctx.beginPath();
+      if (e.bridge) {
+        ctx.setLineDash([6, 5]);
+        ctx.strokeStyle = dimmed ? "rgba(34, 211, 238, 0.25)" : "rgba(34, 211, 238, 0.72)";
+        ctx.lineWidth = 1.6;
+      } else if (e.is_error) {
+        ctx.strokeStyle = dimmed ? "rgba(239, 68, 68, 0.16)" : "rgba(239, 68, 68, 0.52)";
+        ctx.lineWidth = 1.3;
+      } else {
+        ctx.strokeStyle = dimmed ? "rgba(148, 163, 184, 0.14)" : "rgba(148, 163, 184, 0.42)";
+        ctx.lineWidth = 1.3;
+      }
+      ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.stroke();
+      ctx.restore();
+
+      if (!dimmed) {
+        var t = (nowSec * 0.32 + idx * 0.17) % 1;
+        var px = p1.x + (p2.x - p1.x) * t, py = p1.y + (p2.y - p1.y) * t;
+        ctx.fillStyle = e.bridge ? "#22d3ee" : (e.is_error ? "#f87171" : "#38bdf8");
+        ctx.beginPath(); ctx.arc(px, py, 2.3, 0, Math.PI * 2); ctx.fill();
+      }
+    });
+  }
+
+  function drawRibbon(journey, color, offsetPx, nowSec) {
+    if (!journey || !journey.steps || journey.steps.length < 2) return;
+    ctx.save();
+    ctx.strokeStyle = color; ctx.lineWidth = 3.2; ctx.shadowColor = color; ctx.shadowBlur = 12;
+    ctx.beginPath();
+    var started = false;
+    for (var i = 0; i < journey.steps.length; i++) {
+      var n = nodeMap[journey.steps[i]];
+      if (!n || !state.visibleLayers[n.layer]) continue;
+      var p = project(n.x, n.y, n.z);
+      if (!started) { ctx.moveTo(p.x, p.y + offsetPx); started = true; }
+      else ctx.lineTo(p.x, p.y + offsetPx);
+    }
+    ctx.stroke();
+    ctx.restore();
+
+    // Animated lightcycle pulse dot
+    var seg = Math.floor((nowSec * 0.9) % (journey.steps.length - 1));
+    var frac = (nowSec * 0.9) % 1;
+    var n1 = nodeMap[journey.steps[seg]], n2 = nodeMap[journey.steps[seg + 1]];
+    if (n1 && n2 && state.visibleLayers[n1.layer] && state.visibleLayers[n2.layer]) {
+      var q1 = project(n1.x, n1.y, n1.z), q2 = project(n2.x, n2.y, n2.z);
+      ctx.fillStyle = "#ffffff";
+      ctx.beginPath();
+      ctx.arc(lerp(q1.x, q2.x, frac), lerp(q1.y, q2.y, frac) + offsetPx, 4, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  function drawNodes(nowSec, setA, setB, dimmed) {
+    state.projected = [];
+    NODES.forEach(function (n) {
+      if (!state.visibleLayers[n.layer]) return;
+      state.projected.push({ node: n, p: project(n.x, n.y, n.z) });
+    });
+    state.projected.sort(function (a, b) { return b.p.depth - a.p.depth; });
+
+    state.projected.forEach(function (item) {
+      var n = item.node, p = item.p;
+      var inA = setA[n.uid], inB = setB[n.uid];
+      var isSel = state.selectedId === n.uid || state.hoveredId === n.uid;
+      var alpha = (!dimmed || inA || inB || isSel) ? 1.0 : 0.22;
+      var r = Math.max(7, Math.min(18, 12 * p.scale));
+      var col = n.is_error ? "#ef4444" : (n.kind === "gateway" ? "#f59e0b" : (n.kind === "startEvent" ? "#22d3ee" : "#22c55e"));
+
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      if (isSel) { ctx.shadowColor = "#22d3ee"; ctx.shadowBlur = 18; }
+
+      ctx.fillStyle = col;
+      ctx.strokeStyle = isSel ? "#ffffff" : "rgba(255,255,255,0.65)";
+      ctx.lineWidth = isSel ? 2.4 : 1.4;
+
+      if (n.kind === "gateway") {
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y - r * 1.15); ctx.lineTo(p.x + r * 1.15, p.y);
+        ctx.lineTo(p.x, p.y + r * 1.15); ctx.lineTo(p.x - r * 1.15, p.y);
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+      } else {
+        ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        if (n.kind === "startEvent" || n.kind === "endEvent") {
+          ctx.beginPath(); ctx.arc(p.x, p.y, r + 4, 0, Math.PI * 2); ctx.strokeStyle = col; ctx.lineWidth = 1.4; ctx.stroke();
+        }
+      }
+
+      ctx.fillStyle = "#03060d";
+      ctx.font = "800 " + Math.max(8, Math.round(r * 0.8)) + "px Inter, sans-serif";
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      var glyph = n.kind === "startEvent" ? "▶" : (n.kind === "gateway" ? "?" : (n.is_error ? "✕" : (n.kind === "endEvent" ? "✓" : "●")));
+      ctx.fillText(glyph, p.x, p.y + 0.5);
+
+      if (!dimmed || inA || inB || isSel) {
+        ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+        ctx.font = "700 10.5px Inter, sans-serif";
+        ctx.fillStyle = "#f8fafc";
+        ctx.fillText(n.label, p.x + r + 7, p.y + 3);
+      }
+      ctx.restore();
+    });
+  }
+
+  function drawCompass() {
+    var cx = canvas.clientWidth - 46, cy = 54, rad = 22;
+    ctx.save();
+    ctx.strokeStyle = "rgba(148, 163, 184, 0.35)"; ctx.fillStyle = "rgba(7, 13, 26, 0.72)";
+    ctx.beginPath(); ctx.arc(cx, cy, rad + 8, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    var axes = [
+      { v: [1, 0, 0], col: "#38bdf8", lbl: "X" },
+      { v: [0, 1, 0], col: "#4ade80", lbl: "Y" },
+      { v: [0, 0, 1], col: "#c084fc", lbl: "Z" }
+    ];
+    var cyaw = Math.cos(state.yaw), syaw = Math.sin(state.yaw), cp = Math.cos(state.pitch), sp = Math.sin(state.pitch);
+    axes.forEach(function (a) {
+      var rx = a.v[0] * cyaw - a.v[2] * syaw, rz = a.v[0] * syaw + a.v[2] * cyaw;
+      var ry = a.v[1] * cp - rz * sp;
+      ctx.strokeStyle = a.col; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + rx * rad, cy + ry * rad); ctx.stroke();
+      ctx.fillStyle = a.col; ctx.font = "700 9px monospace";
+      ctx.fillText(a.lbl, cx + rx * (rad + 5) - 3, cy + ry * (rad + 5) + 3);
+    });
+    ctx.restore();
+  }
+
+  function applyTronAt(tSec) {
+    var loopT = ((tSec % state.tronDuration) + state.tronDuration) % state.tronDuration;
+    var ranked = JOURNEYS[0], ace = JOURNEYS[1], forfeit = JOURNEYS[2], replay = JOURNEYS[3];
+
+    if (loopT < 4.5) {
+      var u1 = smoothstep(loopT / 4.5);
+      state.journeyA = null; state.journeyB = null;
+      state.targetYaw = lerp(-0.78, -0.34, u1); state.targetPitch = lerp(0.45, 0.24, u1);
+      state.targetZoom = lerp(0.78, 1.04, u1); state.targetPanX = lerp(0, 30, u1); state.targetPanY = 0;
+      state.tronActTitle = "ACT 01 · PHALANX DUEL 4D ARCHITECTURE GRID";
+      state.tronActSub = "L1 Clients -> L2 Fastify & Fog-of-War -> L3 Deterministic Engine -> L4 Hash-Chained Ledger & Z3 Proofs";
+    } else if (loopT < 11.5) {
+      var u2 = (loopT - 4.5) / 7.0;
+      state.journeyA = ranked; state.journeyB = ace;
+      var steps = ranked.steps;
+      var fIdx = u2 * (steps.length - 1);
+      var idx = Math.min(steps.length - 1, Math.floor(fIdx));
+      var nextIdx = Math.min(steps.length - 1, idx + 1);
+      var n1 = nodeMap[steps[idx]], n2 = nodeMap[steps[nextIdx]];
+      state.selectedId = n1.uid;
+      state.targetYaw = lerp(-0.28, 0.22, smoothstep(u2)); state.targetPitch = lerp(0.22, 0.14, smoothstep(u2));
+      state.targetZoom = lerp(1.18, 1.44, Math.sin(u2 * Math.PI));
+      state.targetPanX = -lerp(n1.x, n2.x, smoothstep(fIdx - idx)) * 0.54;
+      state.targetPanY = -lerp(n1.y, n2.y, smoothstep(fIdx - idx)) * 0.42;
+      state.tronActTitle = "ACT 02 · RIDING THE COMBAT CASCADE · RANKED PVP vs CLASSIC ACE (Z3 PROOF 6)";
+      state.tronActSub = "Tracking " + n1.label + " (" + n1.layer + ") · " + n1.proof;
+    } else if (loopT < 16.0) {
+      var u3 = smoothstep((loopT - 11.5) / 4.5);
+      state.journeyA = forfeit; state.journeyB = ranked;
+      state.targetYaw = lerp(0.22, -0.58, u3); state.targetPitch = lerp(0.18, 0.42, u3);
+      state.targetZoom = lerp(1.12, 1.02, u3); state.targetPanX = lerp(-40, 20, u3); state.targetPanY = 0;
+      state.tronActTitle = "ACT 03 · Z- INVARIANT OFFRAMPS & DETERMINISTIC TERMINATION";
+      state.tronActSub = "Pass-limit forfeits and illegal actions exit cleanly onto Z- without corrupting ledger state";
+    } else if (loopT < 20.5) {
+      var u4 = smoothstep((loopT - 16.0) / 4.5);
+      state.journeyA = replay; state.journeyB = null;
+      state.targetYaw = lerp(-0.2, 0.58, u4); state.targetPitch = lerp(0.22, 0.2, u4);
+      state.targetZoom = lerp(1.14, 1.32, Math.sin(u4 * Math.PI)); state.targetPanX = -45; state.targetPanY = -12;
+      state.tronActTitle = "ACT 04 · Z+ SPECTATOR FOG-OF-WAR, OTEL & SHA-256 REPLAY SCRUBBER";
+      state.tronActSub = "Server-side viewer projection masks opponent hands while every turnHash proves replay equivalence";
+    } else {
+      var u5 = smoothstep((loopT - 20.5) / 3.5);
+      state.journeyA = ranked; state.journeyB = replay;
+      state.targetYaw = lerp(0.58, -0.44, u5); state.targetPitch = lerp(0.2, 0.28, u5);
+      state.targetZoom = lerp(1.12, 0.9, u5); state.targetPanX = lerp(-35, 0, u5); state.targetPanY = 0;
+      state.tronActTitle = "ACT 05 · PHALANX DUEL v3.0 · Z3 UNBOUNDED PROOFS + 2,355,388 CASES";
+      state.tronActSub = "Zero I/O pure functional engine · Append-only PostgreSQL ledger · Panoramic View 4D Cartography";
+    }
+  }
+
+  function drawTronOverlay(tSec) {
+    if (!state.tronMode && !state.cinemaMode) return;
+    var w = canvas.clientWidth, h = canvas.clientHeight;
+    var barW = Math.min(w - 36, 760), barH = 64, bx = 18, by = h - barH - 18;
+    ctx.save();
+    ctx.fillStyle = "rgba(5, 11, 24, 0.88)"; ctx.strokeStyle = "rgba(34, 211, 238, 0.55)"; ctx.lineWidth = 1.25;
+    ctx.beginPath(); ctx.roundRect(bx, by, barW, barH, 10); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#22d3ee"; ctx.font = "800 11px 'JetBrains Mono', monospace";
+    ctx.fillText(state.tronActTitle || "PHALANX DUEL 4D TRON FLYTHROUGH", bx + 14, by + 22);
+    ctx.fillStyle = "#cbd5e1"; ctx.font = "500 11px Inter, sans-serif";
+    ctx.fillText(state.tronActSub || "", bx + 14, by + 40);
+    ctx.fillStyle = "#94a3b8"; ctx.font = "600 10px 'JetBrains Mono', monospace";
+    ctx.fillText("PHALANX DUEL v3.0 · Z3 QF_LIA PROVED (unsat) · TLA+ LIVENESS · " + tSec.toFixed(1) + "s / 24s", bx + 14, by + 55);
+    var pct = Math.max(0, Math.min(1, (tSec % state.tronDuration) / state.tronDuration));
+    ctx.fillStyle = "#22d3ee"; ctx.fillRect(bx + 1, by + barH - 3, (barW - 2) * pct, 2.5);
+    ctx.restore();
+  }
+
+  function renderFrame(nowSec, deterministic) {
+    var tronT = 0;
+    if (state.tronMode) {
+      if (deterministic) tronT = nowSec;
+      else { if (state.tronStartSec === null) state.tronStartSec = nowSec; tronT = nowSec - state.tronStartSec; }
+      applyTronAt(tronT);
+    } else if (state.autoOrbit) {
+      state.targetYaw += 0.0022;
+    }
+
+    if (deterministic) {
+      state.yaw = state.targetYaw; state.pitch = state.targetPitch;
+      state.zoom = state.targetZoom; state.panX = state.targetPanX; state.panY = state.targetPanY;
+    } else {
+      state.yaw += (state.targetYaw - state.yaw) * 0.1; state.pitch += (state.targetPitch - state.pitch) * 0.1;
+      state.zoom += (state.targetZoom - state.zoom) * 0.12;
+      state.panX += (state.targetPanX - state.panX) * 0.12; state.panY += (state.targetPanY - state.panY) * 0.12;
+    }
+
+    var cw = canvas.clientWidth, ch = canvas.clientHeight;
+    var bg = ctx.createRadialGradient(cw * 0.5, ch * 0.38, 10, cw * 0.5, ch * 0.38, Math.max(cw, ch) * 0.72);
+    bg.addColorStop(0, "#0f1d36"); bg.addColorStop(0.58, "#070d1a"); bg.addColorStop(1, "#03060d");
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, cw, ch);
+
+    var setA = {}, setB = {};
+    if (state.journeyA) state.journeyA.steps.forEach(function (u) { setA[u] = true; });
+    if (state.journeyB) state.journeyB.steps.forEach(function (u) { setB[u] = true; });
+    var dimmed = !!(state.journeyA || state.journeyB);
+
+    drawStrataAndAxes();
+    drawEdges(nowSec, dimmed);
+    drawRibbon(state.journeyA, "#22d3ee", -3, nowSec);
+    drawRibbon(state.journeyB, "#f472b6", 3, nowSec);
+    drawNodes(nowSec, setA, setB, dimmed);
+    drawCompass();
+    drawTronOverlay(tronT);
+  }
+
+  // Wire UI controls
+  var selA = document.getElementById("pd3dJourneyA"), selB = document.getElementById("pd3dJourneyB");
+  var scrubberEl = document.getElementById("pd3dScrubber"), compareEl = document.getElementById("pd3dCompareBox");
+  var stepStatusEl = document.getElementById("pd3dStepStatus");
+  var tronBtn = document.getElementById("pd3dTronBtn"), autoBtn = document.getElementById("pd3dAutoBtn");
+  var playBtn = document.getElementById("pd3dPlayBtn"), followBtn = document.getElementById("pd3dFollowBtn");
+  var guideEl = document.getElementById("pd3dGuide"), guideBtn = document.getElementById("pd3dGuideBtn");
+
+  JOURNEYS.forEach(function (j) {
+    [selA, selB].forEach(function (s) {
+      var o = document.createElement("option"); o.value = j.id; o.textContent = j.label; s.appendChild(o);
+    });
+  });
+
+  function renderScrubber() {
+    if (!state.journeyA) { scrubberEl.innerHTML = '<span style="font-size:0.7rem;color:#94a3b8;">Select a Path A journey to step through its sequence.</span>'; return; }
+    scrubberEl.innerHTML = state.journeyA.steps.map(function (u, i) {
+      var n = nodeMap[u];
+      return '<button type="button" class="pd3d-step-chip' + (i === state.seqIndex ? ' is-current' : '') + '" data-step="' + i + '">' + (i + 1) + '. ' + (n ? n.label : u) + '</button>';
+    }).join("");
+    scrubberEl.querySelectorAll("[data-step]").forEach(function (b) {
+      b.addEventListener("click", function () { focusStep(Number(b.getAttribute("data-step"))); });
+    });
+  }
+
+  function updateComparison() {
+    if (!state.journeyA || !state.journeyB) { compareEl.style.display = "none"; return; }
+    var a = state.journeyA.steps, b = state.journeyB.steps, divIdx = -1;
+    for (var i = 0; i < Math.max(a.length, b.length); i++) { if (a[i] !== b[i]) { divIdx = i; break; } }
+    compareEl.style.display = "block";
+    compareEl.innerHTML = "<strong>Path A vs. Path B Divergence:</strong><br>" +
+      (divIdx === -1 ? "Identical sequences." : ("Diverges at step " + (divIdx + 1) + ": <code>" + (a[divIdx] || "end") + "</code> vs. <code>" + (b[divIdx] || "end") + "</code>"));
+  }
+
+  function focusStep(idx) {
+    if (!state.journeyA) return;
+    var steps = state.journeyA.steps;
+    state.seqIndex = ((idx % steps.length) + steps.length) % steps.length;
+    var n = nodeMap[steps[state.seqIndex]];
+    if (n) {
+      showInspector(n);
+      stepStatusEl.textContent = "Step " + (state.seqIndex + 1) + "/" + steps.length + ": " + n.label;
+      if (state.followCamera) { state.targetPanX = -n.x * 0.5; state.targetPanY = -n.y * 0.4; state.targetZoom = 1.25; }
+    }
+    renderScrubber();
+  }
+
+  function setPlaying(on) {
+    state.playing = on;
+    playBtn.textContent = on ? "❚❚ Pause" : "▶ Play";
+    playBtn.classList.toggle("is-active", on);
+    if (state.playTimer) { clearInterval(state.playTimer); state.playTimer = null; }
+    if (on && state.journeyA) {
+      state.tronMode = false; tronBtn.classList.remove("tron-active");
+      state.playTimer = setInterval(function () { focusStep(state.seqIndex + 1); }, 1600);
+    }
+  }
+
+  function setTronMode(on) {
+    state.tronMode = on; state.tronStartSec = null;
+    tronBtn.classList.toggle("tron-active", on);
+    if (on) { setPlaying(false); state.autoOrbit = false; autoBtn.classList.remove("is-active"); }
+  }
+
+  selA.addEventListener("change", function () { setTronMode(false); setPlaying(false); state.journeyA = JOURNEYS.find(function (j) { return j.id === selA.value; }) || null; state.seqIndex = 0; updateComparison(); renderScrubber(); if (state.journeyA) focusStep(0); });
+  selB.addEventListener("change", function () { state.journeyB = JOURNEYS.find(function (j) { return j.id === selB.value; }) || null; updateComparison(); });
+  document.getElementById("pd3dPrevStep").addEventListener("click", function () { setPlaying(false); focusStep(state.seqIndex - 1); });
+  document.getElementById("pd3dNextStep").addEventListener("click", function () { setPlaying(false); focusStep(state.seqIndex + 1); });
+  playBtn.addEventListener("click", function () { if (!state.journeyA) { selA.value = JOURNEYS[0].id; state.journeyA = JOURNEYS[0]; } setPlaying(!state.playing); });
+  followBtn.addEventListener("click", function () { state.followCamera = !state.followCamera; followBtn.classList.toggle("is-active", state.followCamera); });
+  tronBtn.addEventListener("click", function () { setTronMode(!state.tronMode); });
+  autoBtn.addEventListener("click", function () { state.autoOrbit = !state.autoOrbit; autoBtn.classList.toggle("is-active", state.autoOrbit); });
+  guideBtn.addEventListener("click", function () { var o = guideEl.style.display !== "none"; guideEl.style.display = o ? "none" : "block"; guideBtn.classList.toggle("is-active", !o); });
+  document.getElementById("pd3dCloseGuide").addEventListener("click", function () { guideEl.style.display = "none"; guideBtn.classList.remove("is-active"); });
+  document.getElementById("pd3dExportBtn").addEventListener("click", function () { var a = document.createElement("a"); a.download = "phalanx-duel-4d-orbit.png"; a.href = canvas.toDataURL("image/png"); a.click(); });
+
+  document.querySelectorAll("[data-preset]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var p = PRESETS[b.getAttribute("data-preset")]; if (!p) return;
+      setTronMode(false); state.autoOrbit = false; autoBtn.classList.remove("is-active");
+      state.targetYaw = p.yaw; state.targetPitch = p.pitch; state.targetZoom = p.zoom; state.targetPanX = p.panX; state.targetPanY = p.panY;
+      document.querySelectorAll("[data-preset]").forEach(function (x) { x.classList.remove("is-active"); });
+      b.classList.add("is-active");
+    });
+  });
+
+  document.querySelectorAll("[data-layer]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var lid = b.getAttribute("data-layer");
+      state.visibleLayers[lid] = !state.visibleLayers[lid];
+      b.classList.toggle("is-active", state.visibleLayers[lid]);
+    });
+  });
+
+  function pickNode(cx, cy) {
+    var r = canvas.getBoundingClientRect(), x = cx - r.left, y = cy - r.top;
+    for (var i = state.projected.length - 1; i >= 0; i--) {
+      var it = state.projected[i], dx = x - it.p.x, dy = y - it.p.y;
+      if (dx * dx + dy * dy <= 22 * 22) return it.node;
+    }
+    return null;
+  }
+
+  canvas.addEventListener("mousedown", function (e) { state.dragging = true; state.panning = e.shiftKey || e.button === 2; state.lastX = e.clientX; state.lastY = e.clientY; state.autoOrbit = false; autoBtn.classList.remove("is-active"); if (state.tronMode) setTronMode(false); });
+  canvas.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+  window.addEventListener("mouseup", function () { state.dragging = false; });
+  window.addEventListener("mousemove", function (e) {
+    if (state.dragging) {
+      var dx = e.clientX - state.lastX, dy = e.clientY - state.lastY; state.lastX = e.clientX; state.lastY = e.clientY;
+      if (state.panning) { state.targetPanX += dx; state.targetPanY += dy; }
+      else { state.targetYaw += dx * 0.0065; state.targetPitch = Math.max(-1.4, Math.min(1.4, state.targetPitch + dy * 0.0065)); }
+    } else { var h = pickNode(e.clientX, e.clientY); state.hoveredId = h ? h.uid : null; }
+  });
+  canvas.addEventListener("click", function (e) { var h = pickNode(e.clientX, e.clientY); if (h) showInspector(h); });
+  canvas.addEventListener("wheel", function (e) { e.preventDefault(); state.targetZoom = Math.max(0.45, Math.min(2.6, state.targetZoom * (e.deltaY > 0 ? 0.92 : 1.09))); }, { passive: false });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "SELECT" || e.target.tagName === "TEXTAREA")) return;
+    if (e.key === "t" || e.key === "T") setTronMode(!state.tronMode);
+    else if (e.key === "g" || e.key === "G") guideBtn.click();
+    else if (e.key === "ArrowRight") focusStep(state.seqIndex + 1);
+    else if (e.key === "ArrowLeft") focusStep(state.seqIndex - 1);
+    else if (e.key === " ") { e.preventDefault(); playBtn.click(); }
+  });
+
+  showInspector(nodeMap["suit_boundary"]);
+  if (initialTron) setTronMode(true);
+
+  var manualStepping = false;
+  window.__pv3d = {
+    isReady: function () { return true; },
+    durationSec: state.tronDuration,
+    renderAt: function (tSec) { manualStepping = true; state.tronMode = true; renderFrame(tSec, true); }
+  };
+
+  function loop(ts) {
+    if (!manualStepping) renderFrame(ts * 0.001, false);
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+</script>

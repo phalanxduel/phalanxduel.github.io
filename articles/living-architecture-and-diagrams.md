@@ -20,6 +20,7 @@ Architecture diagrams usually rot the week after they are drawn. A diagram that 
 Phalanx Duel solves diagram drift with a **two-tier architecture surface**:
 
 1. **Auto-generated live views** built directly from repository code and synced to `phalanxduel.com`:
+   - **[Interactive 4D Panoramic Orbit & Combat Cascade](/panoramic-orbit/)** - 3D spatial architecture viewer with Tron Grid Flythrough, Path A vs. B divergence comparison, and Z3 proof links.
    - **[Interactive Groma C4 Architecture Map](/library/architecture/)** - Drill-down C4 explorer across system context, containers, and components.
    - **[Interactive Documentation & Visual Library](/library/)** - Live SPA covering the Database ERD, System Topology, Package DAG, Fastify API Directory, and audience overviews.
 2. **12 curated GitHub Wiki diagrams** mapped in a [Meta-Diagram on `Diagram-Index`](https://github.com/phalanxduel/phalanxduel/wiki/Diagram-Index), each pinned to an exact release version and a 90-day reconfirmation date.
