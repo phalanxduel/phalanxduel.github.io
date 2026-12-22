@@ -114,6 +114,7 @@ stateDiagram-v2
   <h2>Observability & Verification</h2>
   <ul class="quick-list">
     <li><strong>4D Panoramic Orbit:</strong> Explore the full-stack deterministic engine, Fog-of-War projection, Z3 proofs, and Tron Grid flythrough interactively at <a href="{{ '/panoramic-orbit/' | relative_url }}">/panoramic-orbit/</a>.</li>
+    <li><strong>Panoramic View Labs:</strong> Telemetry contracts, Go CLI (<code>panoramic-go</code>), TypeScript bridge (<code>@panoramicviewlabs/core</code>), and Z3 proof verification live at <a href="https://panoramicviewlabs.github.io/" target="_blank" rel="noopener">panoramicviewlabs.github.io</a> (<a href="https://github.com/panoramicviewlabs" target="_blank" rel="noopener">github.com/panoramicviewlabs</a>).</li>
     <li><strong>OTel Native:</strong> Full OpenTelemetry integration for distributed tracing of match lifecycles.</li>
     <li><strong>Ledger Persistence:</strong> Every match is backed by an append-only action ledger, allowing for full state rehydration and crash recovery.</li>
     <li><strong>Scientific Assurance:</strong> Rule evidence, mutation checks, liveness properties, replay equivalence, and observer noninterference qualify each correctness claim.</li>

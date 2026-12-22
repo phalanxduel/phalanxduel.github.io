@@ -74,7 +74,7 @@ The zero-dependency checker `./bin/check-diagram-freshness` in the wiki reposito
 
 ## Canonical Sources & Attribution
 
-- **Live Architecture:** [Visual Library](/library/) · [Groma C4 Map](/library/architecture/) · [Technical Details](/technical-details/)
+- **Live Architecture:** [Visual Library](/library/) · [Groma C4 Map](/library/architecture/) · [Technical Details](/technical-details/) · [Panoramic View Labs](https://panoramicviewlabs.github.io/)
 - **Wiki Diagrams:** [Diagram Index](https://github.com/phalanxduel/phalanxduel/wiki/Diagram-Index) · [API Surface](https://github.com/phalanxduel/phalanxduel/wiki/API-Surface-Diagram) · [Database ERD](https://github.com/phalanxduel/phalanxduel/wiki/Database-ERD) · [Telemetry Pipeline](https://github.com/phalanxduel/phalanxduel/wiki/Telemetry-Pipeline-Diagram)
 
 ---
